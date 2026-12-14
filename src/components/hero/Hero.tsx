@@ -3,22 +3,25 @@ import { Icon } from '../Icon'
 import { ikonKontak } from '../kontak'
 import { btn, delay, kecil } from '../ui'
 
-//foto tanpa latar, berdiri di depan tulisan besar
+//foto tanpa latar, berdiri di depan tulisan besar.
+//pembungkusnya bergerak pelan saat discroll (parallax), fotonya sendiri punya animasi masuk
 function Portrait() {
     const { cutout } = profile.identity.photo
 
     return (
-        <img
-            src={cutout.large}
-            srcSet={`${cutout.small} 520w, ${cutout.large} 1000w`}
-            sizes="(min-width: 1280px) 42vw, 125vw"
-            width={cutout.width}
-            height={cutout.height}
-            alt={cutout.alt}
-            fetchPriority="high"
-            className="cutout rise absolute bottom-0 left-1/2 -z-10 h-[84%] w-auto max-w-none -translate-x-1/2 xl:h-[min(90%,54vw)]"
-            style={delay(200)}
-        />
+        <div className="parallax-foto pointer-events-none absolute inset-0 -z-10">
+            <img
+                src={cutout.large}
+                srcSet={`${cutout.small} 520w, ${cutout.large} 1000w`}
+                sizes="(min-width: 1280px) 42vw, 125vw"
+                width={cutout.width}
+                height={cutout.height}
+                alt={cutout.alt}
+                fetchPriority="high"
+                className="cutout rise absolute bottom-0 left-1/2 h-[84%] w-auto max-w-none -translate-x-1/2 xl:h-[min(90%,54vw)]"
+                style={delay(250)}
+            />
+        </div>
     )
 }
 
@@ -48,11 +51,18 @@ export function Hero() {
             <div className="relative isolate h-[clamp(24rem,62svh,38rem)] sm:h-[clamp(30rem,70svh,44rem)] xl:contents">
                 <p
                     aria-hidden="true"
-                    className="backword rise-slow pointer-events-none relative -z-20 pt-[4.75rem] text-center text-[min(22vw,30svh)] select-none xl:pt-[5.25rem] xl:text-[min(19.5vw,22svh)]"
-                    style={delay(50)}
+                    className="backword parallax-tulisan pointer-events-none relative -z-20 pt-[4.75rem] text-center text-[min(22vw,30svh)] select-none xl:pt-[5.25rem] xl:text-[min(19.5vw,22svh)]"
                 >
-                    <span className="block">Fullstack</span>
-                    <span className="block">Developer</span>
+                    <span>
+                        <span className="naik-tirai" style={delay(0)}>
+                            Fullstack
+                        </span>
+                    </span>
+                    <span>
+                        <span className="naik-tirai" style={delay(120)}>
+                            Developer
+                        </span>
+                    </span>
                 </p>
                 <Portrait />
             </div>

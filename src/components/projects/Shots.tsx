@@ -2,13 +2,15 @@ import { useCallback, useState, type CSSProperties } from 'react'
 import type { Project, Shot } from '../../data/profile'
 import { Icon } from '../Icon'
 import { Lightbox } from '../Lightbox'
-import { dua } from '../ui'
+import { dua, urut } from '../ui'
 import { Strip } from './Strip'
 
 const src = (s: Shot, ukuran: 'sm' | 'lg') => `/images/proyek/${s.name}-${ukuran}.webp`
 
 //lebar kartu mengikuti bentuk gambar, tingginya sama semua (var --strip-h)
-const lebar = (rasio: number) => ({ width: `calc(var(--strip-h) * ${rasio})` }) as CSSProperties
+//urutan (--i) dipakai animasi tirai supaya gambar terbuka bergantian
+const lebar = (rasio: number, i: number) =>
+    ({ width: `calc(var(--strip-h) * ${rasio})`, ...urut(Math.min(i, 5)) }) as CSSProperties
 
 type Props = {
     project: Project
@@ -25,21 +27,21 @@ export function Shots({ project: p }: Props) {
 
     return (
         <>
-            <Strip label={`Galeri · ${n} layar`} ariaLabel={`Galeri screenshot ${p.title}, geser ke samping`}>
+            <Strip ariaLabel={`Galeri ${n} screenshot ${p.title}, geser ke samping`}>
                 {p.images.map((s, i) => {
                     const tegak = s.h > s.w
                     return (
-                        <li key={s.name} className="shrink-0 snap-start" style={lebar(s.w / s.h)}>
+                        <li key={s.name} data-reveal="wipe" className="shrink-0 snap-start" style={lebar(s.w / s.h, i)}>
                             <figure>
                                 <button
                                     type="button"
                                     onClick={() => setBuka(i)}
-                                    className="group relative block h-(--strip-h) w-full cursor-zoom-in overflow-hidden rounded-lg border border-line bg-surface-2 transition-colors duration-300 hover:border-accent"
+                                    className="group relative block h-(--strip-h) w-full cursor-zoom-in overflow-hidden rounded-md border border-line bg-surface-2 transition-colors duration-300 hover:border-accent"
                                 >
                                     <img
                                         src={src(s, 'lg')}
                                         srcSet={`${src(s, 'sm')} ${tegak ? 280 : 720}w, ${src(s, 'lg')} ${s.w}w`}
-                                        sizes={tegak ? '(min-width: 640px) 150px, 90px' : '(min-width: 640px) 430px, 260px'}
+                                        sizes={tegak ? '(min-width: 640px) 140px, 70px' : '(min-width: 640px) 410px, 180px'}
                                         width={s.w}
                                         height={s.h}
                                         alt={s.alt}
@@ -47,14 +49,14 @@ export function Shots({ project: p }: Props) {
                                         decoding="async"
                                         className="size-full object-cover object-top"
                                     />
-                                    <span className="absolute right-2 bottom-2 grid size-8 place-items-center rounded-md bg-bg/85 text-white opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100">
+                                    <span className="absolute right-1.5 bottom-1.5 grid size-7 place-items-center rounded-md bg-bg/85 text-white opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100">
                                         <Icon name="expand" className="size-4" />
                                         <span className="sr-only">Perbesar</span>
                                     </span>
                                 </button>
-                                <figcaption className="mt-2.5 flex items-baseline gap-2 text-xs leading-5">
+                                <figcaption className="mt-1.5 flex items-baseline gap-1.5 text-[11px] leading-4 sm:text-xs">
                                     <span className="font-mono font-medium text-accent">{dua(i + 1)}</span>
-                                    <span className="text-muted">{s.label}</span>
+                                    <span className="truncate text-muted">{s.label}</span>
                                 </figcaption>
                             </figure>
                         </li>

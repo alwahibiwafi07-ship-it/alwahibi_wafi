@@ -1,21 +1,18 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { Icon } from '../Icon'
-import { kecil } from '../ui'
 
 type Props = {
-    //teks kecil di kiri atas, misalnya "Galeri · 10 layar"
-    label: string
     //nama untuk pembaca layar
     ariaLabel: string
     children: ReactNode
 }
 
 const panah =
-    'grid size-9 place-items-center rounded-lg border border-line-strong text-fg transition duration-200 hover:border-accent hover:bg-surface disabled:pointer-events-none disabled:opacity-30'
+    'absolute top-[calc(var(--strip-h)/2)] z-10 hidden size-9 -translate-y-1/2 place-items-center rounded-lg border border-line-strong bg-bg/85 text-fg backdrop-blur-md transition duration-200 hover:border-accent sm:grid disabled:pointer-events-none disabled:opacity-0'
 
-//deretan kartu yang digeser ke samping (seperti rol film),
-//lengkap dengan tombol panah dan garis posisi di bawahnya
-export function Strip({ label, ariaLabel, children }: Props) {
+//deretan gambar yang digeser ke samping (seperti rol film),
+//tombol panah di kedua ujung dan garis posisi tipis di bawahnya
+export function Strip({ ariaLabel, children }: Props) {
     const rol = useRef<HTMLUListElement>(null)
     const jempol = useRef<HTMLSpanElement>(null)
     const [ujung, setUjung] = useState({ awal: true, akhir: false })
@@ -55,44 +52,30 @@ export function Strip({ label, ariaLabel, children }: Props) {
     }
 
     return (
-        <div>
-            <div className="wrap flex items-center justify-between gap-4">
-                <p className={kecil}>{label}</p>
-                <div className="flex items-center gap-4">
-                    <p className={`${kecil} flex items-center gap-2`} aria-hidden="true">
-                        <span className="sm:hidden">Geser</span>
-                        <span className="hidden sm:inline">Geser untuk melihat</span>
-                        <Icon name="arrowRight" className="size-3.5" />
-                    </p>
-                    <div className="hidden gap-2 sm:flex">
-                        <button type="button" onClick={() => geser(-1)} disabled={ujung.awal} className={panah}>
-                            <Icon name="arrowLeft" className="size-4" />
-                            <span className="sr-only">Geser ke kiri</span>
-                        </button>
-                        <button type="button" onClick={() => geser(1)} disabled={ujung.akhir} className={panah}>
-                            <Icon name="arrowRight" className="size-4" />
-                            <span className="sr-only">Geser ke kanan</span>
-                        </button>
-                    </div>
-                </div>
-            </div>
+        <div className="relative shrink-0">
+            <button type="button" onClick={() => geser(-1)} disabled={ujung.awal} className={`${panah} left-2`}>
+                <Icon name="arrowLeft" className="size-4" />
+                <span className="sr-only">Geser ke kiri</span>
+            </button>
+            <button type="button" onClick={() => geser(1)} disabled={ujung.akhir} className={`${panah} right-2`}>
+                <Icon name="arrowRight" className="size-4" />
+                <span className="sr-only">Geser ke kanan</span>
+            </button>
 
             <ul
                 ref={rol}
                 tabIndex={0}
                 aria-label={ariaLabel}
-                className="strip mt-5 flex snap-x snap-mandatory gap-3 overflow-x-auto overscroll-x-contain pt-1 pb-2 sm:gap-4"
+                className="strip flex snap-x snap-mandatory gap-2.5 overflow-x-auto overscroll-x-contain sm:gap-3"
             >
                 {children}
             </ul>
 
-            <div className="wrap mt-4">
-                <div aria-hidden="true" className="relative h-px overflow-hidden bg-line">
-                    <span
-                        ref={jempol}
-                        className="absolute inset-y-0 left-0 w-1/4 bg-accent transition-transform duration-150"
-                    />
-                </div>
+            <div aria-hidden="true" className="relative mt-2.5 h-px overflow-hidden bg-line">
+                <span
+                    ref={jempol}
+                    className="absolute inset-y-0 left-0 w-1/4 bg-accent transition-transform duration-150"
+                />
             </div>
         </div>
     )

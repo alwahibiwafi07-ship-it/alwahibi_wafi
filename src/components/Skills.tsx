@@ -1,7 +1,7 @@
 import { profile } from '../data/profile'
 import { Section } from './Section'
 import { SkillLogo } from './SkillLogo'
-import { dua, kecil } from './ui'
+import { dua, kecil, urut } from './ui'
 
 //kelompok dengan isi paling banyak dibuat dua kolom di layar lebar
 const lebar = new Set(['frontend', 'backend'])
@@ -18,12 +18,17 @@ export function Skills() {
             aksen="tech stack"
             deskripsi="Teknologi yang saya kuasai, dikelompokkan per bidang. Yang paling sering saya pakai ada di paling atas."
         >
-            <div className="reveal">
-                <p className={kecil}>Paling sering dipakai</p>
+            <div>
+                <p data-reveal="fade" className={kecil}>
+                    Paling sering dipakai
+                </p>
+                {/* kotak muncul bergantian dari kiri ke kanan */}
                 <ul className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-7">
-                    {mostUsed.map((s) => (
+                    {mostUsed.map((s, i) => (
                         <li
                             key={s}
+                            data-reveal="up"
+                            style={urut(i)}
                             className="flex items-center gap-3 rounded-xl border border-line bg-surface px-4 py-3.5 lg:flex-col lg:items-start lg:gap-4 lg:py-4"
                         >
                             <SkillLogo name={s} className="size-6 lg:size-7" />
@@ -33,10 +38,12 @@ export function Skills() {
                 </ul>
             </div>
 
-            <div className="reveal mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                 {groups.map((g, i) => (
                     <div
                         key={g.id}
+                        data-reveal="up"
+                        style={urut(i % 3)}
                         className={`rounded-xl border border-line bg-surface/50 p-5 sm:p-6 sm:last:col-span-2 lg:last:col-span-1 ${
                             lebar.has(g.id) ? 'lg:col-span-2' : ''
                         }`}

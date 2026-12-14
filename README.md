@@ -64,13 +64,40 @@ Foto tanpa latar (`assets/foto-potong.png`) dibuat di komputer sendiri dengan
 [rembg](https://github.com/danielgatis/rembg) model `birefnet-portrait`, jadi foto tidak
 dikirim ke layanan online mana pun.
 
+## Animasi
+
+Semua animasi ada di `src/index.css` dan hanya jalan kalau pengunjung tidak mengaktifkan
+"kurangi gerakan" di HP/komputernya.
+
+| Animasi | Cara kerja |
+|---|---|
+| Layar pembuka (nama + garis 0–100%, lalu kolom naik) | `Intro.tsx`. Hanya sekali per kunjungan (diatur skrip kecil di `index.html`) |
+| Tulisan besar & foto bergerak pelan saat discroll | kelas `parallax-tulisan` / `parallax-foto` |
+| Pita biru miring berjalan | `Marquee.tsx` |
+| Elemen muncul saat discroll | beri atribut `data-reveal="up / left / fade / wipe / mask"`, `useScrollReveal` yang menandainya saat terlihat. Urutan muncul diatur `urut(i)` dari `ui.ts` |
+| Kata di kutipan "Tentang" menyala satu per satu | kelas `kutipan` + `kata` |
+| Kartu proyek menumpuk saat discroll | kelas `proj-kartu` (menempel di atas layar) |
+
+Catatan: elemen yang diberi `data-reveal` tidak boleh dipotong/diciutkan sendiri
+(misalnya `clip-path` atau `scaleX(0)`), karena browser jadi menganggapnya tidak terlihat
+dan animasinya tidak pernah jalan. Yang dipotong selalu isinya (lihat `wipe` dan `mask`).
+
+## Satu proyek = satu layar
+
+Setiap kartu proyek dibuat muat dalam satu layar: judul, galeri, penjelasan, dan tech stack.
+Penjelasan dibagi jadi tab (Ringkasan, Cara kerja, Lapisan stack) yang ditumpuk di satu tempat,
+jadi tinggi kartu mengikuti tab terpanjang dan tidak berubah saat pindah tab.
+Di layar pendek (tinggi di bawah 800 px) galeri dan jaraknya dikecilkan (varian Tailwind `pendek:`).
+Di HP kecil, isi tab yang tidak muat bisa digeser di dalam kotaknya (bagian bawahnya memudar
+sebagai tanda masih ada lanjutan).
+
 ## Struktur folder
 
 ```
 src/
   data/          profile.json (isi website) + tipe datanya
   components/    bagian-bagian halaman (hero/, projects/, Skills, ...)
-  hooks/         useActiveSection (menandai menu yang aktif)
+  hooks/         useActiveSection (menu yang aktif), useScrollReveal (animasi muncul saat discroll)
   main.tsx       titik masuk di browser
   entry-server.tsx  dipakai saat prerender
 scripts/         prerender, olah gambar, cetakan og.png

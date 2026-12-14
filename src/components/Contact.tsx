@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { profile } from '../data/profile'
 import { Icon } from './Icon'
 import { ikonKontak } from './kontak'
-import { btn, kecil } from './ui'
+import { btn, kecil, urut } from './ui'
 
 //salin email ke clipboard, kalau gagal beri tahu (jangan diam saja)
 function CopyEmail({ email }: { email: string }) {
@@ -46,19 +46,37 @@ export function Contact() {
             />
 
             <div className="wrap">
-                <div className="reveal mx-auto max-w-3xl text-center">
-                    <p className="flex items-center justify-center gap-3 font-mono text-xs font-medium tracking-[0.22em] text-faint uppercase">
+                <div className="mx-auto max-w-3xl text-center">
+                    <p
+                        data-reveal="fade"
+                        className="flex items-center justify-center gap-3 font-mono text-xs font-medium tracking-[0.22em] text-faint uppercase"
+                    >
                         <span className="text-accent">05</span>
-                        <span aria-hidden="true" className="h-px w-10 bg-accent/60" />
+                        <span aria-hidden="true" className="garis-tumbuh h-px w-10 bg-accent/60" style={urut(2)} />
                         Kontak
                     </p>
+                    {/* dua baris judul naik bergantian dari balik tirai */}
                     <h2 id="kontak-judul" className="font-display mt-5 text-6xl leading-[0.92] sm:text-8xl">
-                        Mari <span className="text-accent">bekerja sama.</span>
+                        <span data-reveal="mask" className="block">
+                            {/* spasi di akhir supaya pembaca layar tetap membaca "Mari bekerja sama" */}
+                            <span className="block" style={urut(1)}>
+                                Mari{' '}
+                            </span>
+                        </span>
+                        <span data-reveal="mask" className="block">
+                            <span className="block text-accent" style={urut(2)}>
+                                bekerja sama.
+                            </span>
+                        </span>
                     </h2>
-                    <p className="mx-auto mt-7 max-w-xl text-lg leading-8 text-muted">
+                    <p data-reveal="up" style={urut(3)} className="mx-auto mt-7 max-w-xl text-lg leading-8 text-muted">
                         {identity.openTo} Cara tercepat menghubungi saya adalah lewat email.
                     </p>
-                    <div className="mt-10 flex flex-wrap justify-center gap-3 print:hidden">
+                    <div
+                        data-reveal="up"
+                        style={urut(4)}
+                        className="mt-10 flex flex-wrap justify-center gap-3 print:hidden"
+                    >
                         <a href={email.href} className={btn.primary}>
                             <Icon name="mail" className="size-4" />
                             Kirim email
@@ -68,11 +86,11 @@ export function Contact() {
                 </div>
 
                 {/* satu baris per kontak, supaya alamat panjang tetap terbaca utuh */}
-                <ul className="reveal mx-auto mt-16 max-w-4xl border-t border-line">
-                    {contacts.map((c) => {
+                <ul className="mx-auto mt-16 max-w-4xl border-t border-line">
+                    {contacts.map((c, i) => {
                         const luar = c.id !== 'email'
                         return (
-                            <li key={c.id} className="border-b border-line">
+                            <li key={c.id} data-reveal="up" style={urut(i)} className="border-b border-line">
                                 <a
                                     href={c.href}
                                     target={luar ? '_blank' : undefined}
@@ -80,7 +98,7 @@ export function Contact() {
                                     className="group flex items-center gap-4 py-4 transition-colors hover:bg-surface/60 sm:gap-6 sm:px-3"
                                 >
                                     <span className="grid size-11 shrink-0 place-items-center rounded-full border border-line-strong text-muted transition duration-300 group-hover:border-accent group-hover:text-fg">
-                                        <Icon name={ikonKontak[c.id]} className="size-[18px]" />
+                                        <Icon name={ikonKontak[c.id]} className="size-4.5" />
                                     </span>
                                     <span className="flex min-w-0 flex-col sm:flex-row sm:items-baseline sm:gap-6">
                                         <span className={`${kecil} sm:w-28`}>{c.label}</span>

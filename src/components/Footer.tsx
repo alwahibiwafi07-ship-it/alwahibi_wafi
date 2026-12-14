@@ -4,7 +4,7 @@ import { Logo } from './Logo'
 
 export function Footer() {
     return (
-        <footer className="border-t border-line py-10">
+        <footer className="overflow-hidden border-t border-line pt-10">
             <div className="wrap flex flex-col gap-4 text-sm text-faint sm:flex-row sm:items-center sm:justify-between">
                 <p className="flex items-center gap-3">
                     <Logo className="size-7 shrink-0" />
@@ -20,6 +20,12 @@ export function Footer() {
                     Kembali ke atas
                     <Icon name="arrowUp" className="size-4" />
                 </a>
+            </div>
+
+            {/* nama raksasa di paling bawah, naik dari tepi layar saat halaman habis discroll.
+                hanya hiasan, nama sudah ada di atas jadi disembunyikan dari pembaca layar */}
+            <div aria-hidden="true" data-reveal="mask" className="mt-8 select-none sm:mt-12 print:hidden">
+                <span className="nama-raksasa block">{profile.identity.name}</span>
             </div>
         </footer>
     )

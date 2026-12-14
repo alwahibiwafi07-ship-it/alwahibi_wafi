@@ -20,6 +20,11 @@ export function delay(ms: number) {
     return { '--d': `${ms}ms` } as CSSProperties
 }
 
+//urutan elemen yang muncul bergantian saat discroll, dibaca css lewat var(--i)
+export function urut(i: number) {
+    return { '--i': i } as CSSProperties
+}
+
 //ubah `kode` di teks jadi <code>, hasilnya potongan teks & kode bergantian
 export function splitCode(text: string) {
     return text.split(/`([^`]+)`/).map((part, i) => ({ part, code: i % 2 === 1 }))

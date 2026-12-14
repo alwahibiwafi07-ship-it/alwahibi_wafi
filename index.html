@@ -32,6 +32,27 @@
         <meta name="twitter:card" content="summary_large_image" />
         <!--seo-->
 
+        <!-- dijalankan sebelum halaman tampil:
+             "js" = animasi muncul-saat-discroll boleh menyembunyikan isi dulu.
+             layar pembuka cukup sekali per kunjungan, dan dilewati kalau pengguna minta kurangi gerakan
+             atau datang lewat tautan ke bagian tertentu (#kontak, dll) -->
+        <script>
+            ;(function () {
+                var d = document.documentElement
+                d.classList.add('js')
+                try {
+                    var s = sessionStorage
+                    var lewati =
+                        s.getItem('pembuka') ||
+                        location.hash ||
+                        matchMedia('(prefers-reduced-motion: reduce)').matches
+                    if (lewati) d.setAttribute('data-intro', 'skip')
+                    else s.setItem('pembuka', '1')
+                } catch (e) {
+                    d.setAttribute('data-intro', 'skip')
+                }
+            })()
+        </script>
     </head>
     <body>
         <div id="root"><!--app-html--></div>

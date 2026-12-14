@@ -3,7 +3,7 @@ import { profile } from '../data/profile'
 import { Icon } from './Icon'
 import { Lightbox } from './Lightbox'
 import { Section } from './Section'
-import { kecil } from './ui'
+import { kecil, urut } from './ui'
 
 function Certificate() {
     const [besar, setBesar] = useState(false)
@@ -11,7 +11,7 @@ function Certificate() {
     if (!c) return null
 
     return (
-        <div className="reveal rounded-xl border border-line bg-surface p-5 sm:p-6">
+        <div data-reveal="up" className="rounded-xl border border-line bg-surface p-5 sm:p-6">
             <p className={kecil}>Sertifikat</p>
             <button
                 type="button"
@@ -59,11 +59,14 @@ export function Journey() {
                     {experience.map((e) => (
                         <article
                             key={e.id}
-                            className="reveal relative overflow-hidden rounded-xl border border-line bg-surface p-6 sm:p-8"
+                            data-reveal="up"
+                            className="relative overflow-hidden rounded-xl border border-line bg-surface p-6 sm:p-8"
                         >
+                            {/* garis biru di atas kartu memanjang saat kartu muncul */}
                             <div
                                 aria-hidden="true"
-                                className="absolute inset-x-0 top-0 h-1 bg-accent-strong"
+                                className="garis-tumbuh absolute inset-x-0 top-0 h-1 bg-accent-strong"
+                                style={urut(3)}
                             />
                             <p className={`${kecil} relative flex items-center gap-3`}>
                                 <Icon name="briefcase" className="size-4 text-accent" />
@@ -87,8 +90,8 @@ export function Journey() {
                     <Certificate />
                 </div>
 
-                <div className="reveal">
-                    <h3 className={`${kecil} flex items-center gap-3`}>
+                <div>
+                    <h3 data-reveal="fade" className={`${kecil} flex items-center gap-3`}>
                         <Icon name="cap" className="size-4 text-accent" />
                         Pendidikan
                     </h3>
@@ -96,7 +99,12 @@ export function Journey() {
                         {education.map((ed, i) => {
                             const terbaru = i === 0
                             return (
-                                <li key={ed.id} className="relative pb-10 pl-9 last:pb-0">
+                                <li
+                                    key={ed.id}
+                                    data-reveal="left"
+                                    style={urut(i)}
+                                    className="relative pb-10 pl-9 last:pb-0"
+                                >
                                     {i < education.length - 1 && (
                                         <span
                                             aria-hidden="true"
@@ -121,7 +129,9 @@ export function Journey() {
                             )
                         })}
                     </ol>
-                    <p className="mt-10 border-l-2 border-accent/60 pl-5 text-muted italic">{selfTaught}</p>
+                    <p data-reveal="up" className="mt-10 border-l-2 border-accent/60 pl-5 text-muted italic">
+                        {selfTaught}
+                    </p>
                 </div>
             </div>
         </Section>

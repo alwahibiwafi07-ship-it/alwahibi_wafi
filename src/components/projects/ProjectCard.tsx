@@ -1,8 +1,8 @@
-import type { ReactNode } from 'react'
 import type { Project } from '../../data/profile'
 import { Icon } from '../Icon'
 import { SkillLogo } from '../SkillLogo'
-import { btn, dua, kecil, splitCode, tag } from '../ui'
+import { dua, kecil, urut } from '../ui'
+import { ProjectTabs } from './ProjectTabs'
 import { Shots } from './Shots'
 
 type Props = {
@@ -10,154 +10,125 @@ type Props = {
     index: number
 }
 
-function WithCode({ text }: { text: string }) {
-    return (
-        <>
-            {splitCode(text).map(({ part, code }, i) => (code ? <code key={i}>{part}</code> : part))}
-        </>
-    )
-}
-
-function Point({ nomor, label, children }: { nomor: string; label: string; children: ReactNode }) {
-    return (
-        <div className="border-t-2 border-line-strong pt-5">
-            <dt className={`${kecil} flex items-center gap-3`}>
-                <span className="text-accent">{nomor}</span>
-                {label}
-            </dt>
-            <dd className="mt-4 leading-7 text-fg/90">{children}</dd>
-        </div>
-    )
-}
-
 //status selalu pakai teks, bukan warna saja
 function Status({ live }: { live: boolean }) {
     if (live) {
         return (
-            <span className="inline-flex items-center gap-1.5 rounded-md bg-ok-soft px-2.5 py-0.5 font-sans text-xs font-semibold tracking-normal text-ok-ink normal-case">
+            <span className="inline-flex items-center gap-1.5 rounded-md bg-ok-soft px-2 py-0.5 font-sans text-[11px] font-semibold tracking-normal text-ok-ink normal-case">
                 <span aria-hidden="true" className="size-1.5 rounded-full bg-current" />
                 Online
             </span>
         )
     }
     return (
-        <span className="inline-flex items-center rounded-md border border-line-strong px-2.5 py-0.5 font-sans text-xs font-semibold tracking-normal text-muted normal-case">
+        <span className="inline-flex items-center rounded-md border border-line-strong px-2 py-0.5 font-sans text-[11px] font-semibold tracking-normal text-muted normal-case">
             Belum online
         </span>
     )
 }
 
+const tautan =
+    'inline-flex h-8 items-center justify-center gap-1.5 rounded-md px-2.5 text-xs font-semibold whitespace-nowrap transition-colors duration-200 max-sm:w-8 max-sm:px-0'
+
+function Links({ p }: { p: Project }) {
+    if (!p.links.demo && !p.links.github) return null
+    return (
+        <div className="flex shrink-0 gap-2 print:hidden">
+            {p.links.demo && (
+                <a
+                    href={p.links.demo}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={`${tautan} bg-accent-strong text-accent-fg hover:bg-accent-hover`}
+                >
+                    <Icon name="arrowUpRight" className="size-4" />
+                    <span className="max-sm:sr-only">Buka aplikasi</span>
+                    <span className="sr-only"> {p.title} (membuka tab baru)</span>
+                </a>
+            )}
+            {p.links.github && (
+                <a
+                    href={p.links.github}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={`${tautan} border border-line-strong text-fg hover:border-accent`}
+                >
+                    <Icon name="github" className="size-4" />
+                    <span className="max-sm:sr-only">Kode</span>
+                    <span className="sr-only"> {p.title} di GitHub (membuka tab baru)</span>
+                </a>
+            )}
+        </div>
+    )
+}
+
+//satu proyek = satu kartu setinggi layar: judul, galeri, penjelasan (tab), dan tech stack
+//semuanya terlihat tanpa perlu scroll. di layar yang cukup tinggi kartunya menempel
+//di atas, lalu kartu proyek berikutnya naik menumpuk di atasnya (lihat .proj-kartu di index.css)
 export function ProjectCard({ project: p, index }: Props) {
     const nomor = dua(index + 1)
 
     return (
-        <article aria-labelledby={`${p.id}-judul`}>
-            <div className="wrap reveal">
-                <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:gap-8">
-                    <p aria-hidden="true" className="font-display text-[5.5rem] leading-[0.8] text-accent-strong sm:text-[8.5rem]">
-                        {nomor}
-                    </p>
-                    <div className="sm:pb-1">
-                        <p className="flex flex-wrap items-center gap-x-3 gap-y-2 font-mono text-xs tracking-[0.16em] text-faint uppercase">
+        <article
+            aria-labelledby={`${p.id}-judul`}
+            data-reveal="up"
+            className="proj-kartu flex flex-col overflow-hidden rounded-2xl border border-line bg-surface p-(--kartu-pad) shadow-[0_-24px_60px_-28px_rgb(0_0_0/0.85)]"
+        >
+            <div className="flex min-h-0 flex-1 flex-col gap-3 sm:gap-4">
+                <header className="flex shrink-0 items-start gap-3 sm:gap-5">
+                    <div data-reveal="mask" className="shrink-0">
+                        <p
+                            aria-hidden="true"
+                            className="font-display text-[3.25rem] leading-[0.82] text-accent-strong sm:text-7xl sm:pendek:text-6xl"
+                        >
+                            {nomor}
+                        </p>
+                    </div>
+                    <div className="min-w-0 flex-1">
+                        <p className="flex flex-wrap items-center gap-x-2.5 gap-y-1 font-mono text-[11px] tracking-[0.14em] text-faint uppercase">
                             <span>{p.period}</span>
                             {p.context && (
-                                <>
-                                    <span aria-hidden="true" className="max-sm:hidden">
-                                        ·
-                                    </span>
-                                    <span>{p.context}</span>
-                                </>
+                                <span className="max-md:hidden">
+                                    <span aria-hidden="true">· </span>
+                                    {p.context}
+                                </span>
                             )}
                             <Status live={p.live} />
                         </p>
-                        <h3 id={`${p.id}-judul`} className="font-display mt-3 text-4xl leading-none sm:text-5xl">
-                            {p.title}
+                        <h3 id={`${p.id}-judul`} data-reveal="mask" className="mt-1.5">
+                            <span
+                                className="font-display block text-3xl leading-none sm:text-4xl lg:text-[2.75rem] lg:pendek:text-[2.25rem]"
+                                style={urut(1)}
+                            >
+                                {p.title}
+                            </span>
                         </h3>
-                        <p className="mt-2.5 text-lg text-muted">{p.description}.</p>
+                        <p className="mt-1.5 text-sm text-muted sm:text-base">{p.description}.</p>
                     </div>
-                </div>
-            </div>
+                    <Links p={p} />
+                </header>
 
-            <div className="reveal mt-10">
                 <Shots project={p} />
-            </div>
 
-            <div className="wrap">
-                <dl className="reveal mt-12 grid gap-8 lg:grid-cols-[1fr_1.35fr_1fr] lg:gap-10">
-                    <Point nomor="01" label="Masalah">
-                        {p.problem}
-                    </Point>
-                    <Point nomor="02" label="Solusi">
-                        {p.solution}
-                        {p.solutionPoints.length > 0 && (
-                            <ul className="mt-4 space-y-2.5">
-                                {p.solutionPoints.map((s) => (
-                                    <li key={s} className="flex gap-3 text-[15px] leading-6 text-muted">
-                                        <span aria-hidden="true" className="mt-2.5 size-1.5 shrink-0 rounded-sm bg-accent" />
-                                        <span>
-                                            <WithCode text={s} />
-                                        </span>
-                                    </li>
-                                ))}
-                            </ul>
-                        )}
-                    </Point>
-                    <Point nomor="03" label="Hasil">
-                        {p.result}
-                    </Point>
-                </dl>
+                <div className="flex min-h-0 flex-1 flex-col gap-3 lg:grid lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)] lg:grid-rows-[minmax(0,1fr)] lg:gap-8">
+                    <ProjectTabs project={p} />
 
-                <div className="reveal mt-10 flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
-                    <div>
+                    <div className="shrink-0 lg:border-l lg:border-line lg:pl-8">
                         <p className={kecil}>Tech stack</p>
-                        <ul className="mt-3 flex max-w-3xl flex-wrap gap-2">
+                        {/* di hp cukup satu baris yang bisa digeser, di layar lebar boleh beberapa baris */}
+                        <ul className="mt-2 flex gap-1.5 overflow-x-auto pb-1 [scrollbar-width:none] lg:flex-wrap lg:overflow-visible">
                             {p.tech.map((t) => (
-                                <li key={t} className={`${tag} flex items-center gap-2 pl-2`}>
-                                    <SkillLogo name={t} />
+                                <li
+                                    key={t}
+                                    className="flex shrink-0 items-center gap-1.5 rounded-md border border-line bg-bg/60 py-1 pr-2.5 pl-1.5 text-xs whitespace-nowrap text-fg/90"
+                                >
+                                    <SkillLogo name={t} className="size-3.5" />
                                     {t}
                                 </li>
                             ))}
                         </ul>
                     </div>
-
-                    {(p.links.demo || p.links.github) && (
-                        <div className="flex shrink-0 flex-wrap gap-3 print:hidden">
-                            {p.links.demo && (
-                                <a href={p.links.demo} target="_blank" rel="noopener noreferrer" className={btn.primary}>
-                                    Buka aplikasi
-                                    <Icon name="arrowUpRight" className="size-4" />
-                                    <span className="sr-only">(membuka tab baru)</span>
-                                </a>
-                            )}
-                            {p.links.github && (
-                                <a href={p.links.github} target="_blank" rel="noopener noreferrer" className={btn.secondary}>
-                                    <Icon name="github" className="size-4" />
-                                    Kode di GitHub
-                                    <span className="sr-only">(membuka tab baru)</span>
-                                </a>
-                            )}
-                        </div>
-                    )}
                 </div>
-
-                <details className="mt-8 rounded-xl border border-line bg-surface/60">
-                    <summary className="flex cursor-pointer items-center gap-3 px-5 py-4 text-sm font-semibold text-muted transition-colors hover:text-fg sm:px-6">
-                        <Icon name="layers" className="size-4 text-accent" />
-                        Lihat lapisan stack
-                        <Icon name="chevronDown" className="chev ml-auto size-4 transition-transform" />
-                    </summary>
-                    <dl className="grid gap-px border-t border-line bg-line sm:grid-cols-2 lg:grid-cols-5">
-                        {p.layers.map((l, i) => (
-                            <div key={l.name} className="bg-surface p-5">
-                                <dt className={kecil}>
-                                    {dua(i + 1)} · {l.name}
-                                </dt>
-                                <dd className="mt-3 text-sm leading-6 font-medium">{l.text}</dd>
-                                {l.detail && <dd className="mt-1 text-sm leading-6 text-muted">{l.detail}</dd>}
-                            </div>
-                        ))}
-                    </dl>
-                </details>
             </div>
         </article>
     )
