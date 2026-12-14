@@ -5,7 +5,7 @@ set -e
 cd "$(dirname "$0")/.."
 
 out=public/images
-mkdir -p "$out/proyek" "$out/sumbar"
+mkdir -p "$out/proyek"
 
 webp() {
     #$1 = file asli, $2 = lebar, $3 = file hasil
@@ -16,17 +16,21 @@ webp() {
 webp assets/foto-profil.jpg 480 "$out/foto-profil-480.webp"
 webp assets/foto-profil.jpg 880 "$out/foto-profil-880.webp"
 
-#screenshot proyek
+#screenshot proyek: layar lebar (laptop) & layar tegak (hp) beda ukuran
+#tiap gambar dapat versi kecil (-sm) dan besar (-lg)
 for f in assets/proyek/*.jpg; do
     n=$(basename "$f" .jpg)
-    webp "$f" 640 "$out/proyek/$n-640.webp"
-    webp "$f" 1280 "$out/proyek/$n-1280.webp"
-done
-
-#foto tempat di sumatera barat
-for f in assets/sumbar/*.jpg; do
-    n=$(basename "$f" .jpg)
-    webp "$f" 800 "$out/sumbar/$n.webp"
+    w=$(ffprobe -v error -select_streams v -show_entries stream=width -of csv=p=0 "$f")
+    h=$(ffprobe -v error -select_streams v -show_entries stream=height -of csv=p=0 "$f")
+    if [ "$w" -gt "$h" ]; then
+        besar=$((w < 1440 ? w : 1440))
+        webp "$f" 720 "$out/proyek/$n-sm.webp"
+        webp "$f" "$besar" "$out/proyek/$n-lg.webp"
+    else
+        besar=$((w < 560 ? w : 560))
+        webp "$f" 280 "$out/proyek/$n-sm.webp"
+        webp "$f" "$besar" "$out/proyek/$n-lg.webp"
+    fi
 done
 
 #sertifikat: gambar kecil + ukuran penuh

@@ -3,7 +3,7 @@ import type { IconName } from '../components/Icon'
 
 //bentuk data di profile.json, dipakai komponen supaya nama field tidak salah ketik
 export type Contact = {
-    id: 'email' | 'linkedin' | 'github'
+    id: 'email' | 'linkedin' | 'github' | 'instagram' | 'tiktok'
     label: string
     text: string
     href: string
@@ -21,6 +21,15 @@ export type FlowStep = {
     text: string
 }
 
+//screenshot proyek. w & h = ukuran file besar (-lg), dipakai untuk rasio kartu
+export type Shot = {
+    name: string
+    label: string
+    alt: string
+    w: number
+    h: number
+}
+
 export type Project = {
     id: string
     title: string
@@ -35,7 +44,7 @@ export type Project = {
     links: { demo: string | null; github: string | null }
     live: boolean
     layers: Layer[]
-    images: { name: string; alt: string }[]
+    images: Shot[]
     flow: FlowStep[]
 }
 
@@ -89,11 +98,7 @@ export type Profile = {
         height: number
         alt: string
     }[]
-    origin: {
-        title: string
-        text: string
-        places: { id: string; name: string; area: string; author: string; license: string; url: string }[]
-    }
+    origin: { title: string; text: string }
 }
 
 export const profile = data as Profile

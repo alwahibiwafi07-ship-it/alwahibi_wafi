@@ -8,10 +8,12 @@ export function Projects() {
             id="proyek"
             nomor="01"
             label="Proyek"
-            judul="Proyek unggulan"
-            deskripsi="Masalah yang ingin diselesaikan, cara saya menyelesaikannya, dan teknologi yang dipakai di tiap lapisan."
+            judul="Proyek"
+            aksen="unggulan"
+            deskripsi="Masalah yang ingin diselesaikan, cara saya menyelesaikannya, dan teknologi yang dipakai di tiap lapisan. Geser galerinya untuk melihat halaman-halaman aplikasinya."
+            penuh
         >
-            <div className="flex flex-col gap-8">
+            <div className="flex flex-col gap-24 sm:gap-36">
                 {profile.projects.map((p, i) => (
                     <ProjectCard key={p.id} project={p} index={i} />
                 ))}

@@ -1,9 +1,9 @@
 import type { ReactNode } from 'react'
 import type { Project } from '../../data/profile'
 import { Icon } from '../Icon'
-import { btn, kecil, splitCode, tag } from '../ui'
+import { btn, dua, kecil, splitCode, tag } from '../ui'
 import { BotFlow } from './BotFlow'
-import { Gallery } from './Gallery'
+import { Shots } from './Shots'
 
 type Props = {
     project: Project
@@ -18,11 +18,14 @@ function WithCode({ text }: { text: string }) {
     )
 }
 
-function Point({ label, children }: { label: string; children: ReactNode }) {
+function Point({ nomor, label, children }: { nomor: string; label: string; children: ReactNode }) {
     return (
-        <div>
-            <dt className={kecil}>{label}</dt>
-            <dd className="mt-1.5 leading-7">{children}</dd>
+        <div className="border-t border-line-strong pt-5">
+            <dt className={`${kecil} flex items-center gap-3`}>
+                <span className="text-accent">{nomor}</span>
+                {label}
+            </dt>
+            <dd className="mt-4 leading-7 text-fg/90">{children}</dd>
         </div>
     )
 }
@@ -31,73 +34,83 @@ function Point({ label, children }: { label: string; children: ReactNode }) {
 function Status({ live }: { live: boolean }) {
     if (live) {
         return (
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-ok-soft px-2.5 py-0.5 font-sans text-xs font-semibold text-ok-ink">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-ok-soft px-2.5 py-0.5 font-sans text-xs font-semibold tracking-normal text-ok-ink normal-case">
                 <span aria-hidden="true" className="size-1.5 rounded-full bg-current" />
                 Online
             </span>
         )
     }
     return (
-        <span className="inline-flex items-center rounded-full border border-line bg-surface-2 px-2.5 py-0.5 font-sans text-xs font-semibold text-muted">
+        <span className="inline-flex items-center rounded-full border border-line-strong px-2.5 py-0.5 font-sans text-xs font-semibold tracking-normal text-muted normal-case">
             Belum online
         </span>
     )
 }
 
 export function ProjectCard({ project: p, index }: Props) {
-    //kartu ganjil: gambar di kanan, supaya tidak monoton
-    const flip = index % 2 === 1
-    const nomor = String(index + 1).padStart(2, '0')
+    const nomor = dua(index + 1)
 
     return (
-        <article aria-labelledby={`${p.id}-judul`} className="reveal overflow-hidden rounded-3xl border border-line bg-surface">
-            <div className="grid lg:grid-cols-2">
-                <div
-                    className={`border-b border-line bg-surface-2 p-4 sm:p-6 lg:border-b-0 lg:p-8 ${
-                        flip ? 'lg:order-2 lg:border-l' : 'lg:border-r'
-                    }`}
-                >
-                    {p.images.length > 0 ? <Gallery title={p.title} images={p.images} /> : <BotFlow steps={p.flow} />}
-                </div>
-
-                <div className="flex flex-col p-6 sm:p-8 lg:p-10">
-                    <div className="flex flex-wrap items-center gap-x-3 gap-y-2 font-mono text-sm text-muted">
-                        <span className="text-accent">{nomor}</span>
-                        <span aria-hidden="true">/</span>
-                        <span>{p.period}</span>
-                        <Status live={p.live} />
-                    </div>
-
-                    <h3 id={`${p.id}-judul`} className="mt-4 text-2xl font-semibold tracking-tight sm:text-3xl">
-                        {p.title}
-                    </h3>
-                    <p className="mt-2 text-lg leading-7 text-muted">
-                        {p.description}.{p.context && ` ${p.context}.`}
+        <article aria-labelledby={`${p.id}-judul`}>
+            <div className="wrap reveal">
+                <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:gap-10">
+                    <p aria-hidden="true" className="outline-num font-display text-[6.5rem] leading-[0.78] sm:text-[10rem]">
+                        {nomor}
                     </p>
-
-                    <dl className="mt-7 space-y-5">
-                        <Point label="Masalah">{p.problem}</Point>
-                        <Point label="Solusi">
-                            {p.solution}
-                            {p.solutionPoints.length > 0 && (
-                                <ul className="mt-3 space-y-2">
-                                    {p.solutionPoints.map((s) => (
-                                        <li key={s} className="flex gap-3 text-[15px] leading-6">
-                                            <span aria-hidden="true" className="mt-2.5 size-1.5 shrink-0 rounded-full bg-accent" />
-                                            <span>
-                                                <WithCode text={s} />
-                                            </span>
-                                        </li>
-                                    ))}
-                                </ul>
+                    <div className="pb-1">
+                        <p className="flex flex-wrap items-center gap-x-3 gap-y-2 font-mono text-xs tracking-[0.16em] text-faint uppercase">
+                            <span>{p.period}</span>
+                            {p.context && (
+                                <>
+                                    <span aria-hidden="true" className="max-sm:hidden">
+                                        ·
+                                    </span>
+                                    <span>{p.context}</span>
+                                </>
                             )}
-                        </Point>
-                        <Point label="Hasil">{p.result}</Point>
-                    </dl>
+                            <Status live={p.live} />
+                        </p>
+                        <h3 id={`${p.id}-judul`} className="font-display mt-4 text-5xl leading-none sm:text-6xl">
+                            {p.title}
+                        </h3>
+                        <p className="mt-3 text-lg text-muted">{p.description}.</p>
+                    </div>
+                </div>
+            </div>
 
-                    <div className="mt-7">
+            <div className="reveal mt-10 sm:mt-14">
+                {p.images.length > 0 ? <Shots project={p} nomor={nomor} /> : <BotFlow title={p.title} steps={p.flow} />}
+            </div>
+
+            <div className="wrap">
+                <dl className="reveal mt-14 grid gap-10 lg:grid-cols-[1fr_1.35fr_1fr] lg:gap-12">
+                    <Point nomor="01" label="Masalah">
+                        {p.problem}
+                    </Point>
+                    <Point nomor="02" label="Solusi">
+                        {p.solution}
+                        {p.solutionPoints.length > 0 && (
+                            <ul className="mt-4 space-y-2.5">
+                                {p.solutionPoints.map((s) => (
+                                    <li key={s} className="flex gap-3 text-[15px] leading-6 text-muted">
+                                        <span aria-hidden="true" className="mt-2.5 size-1 shrink-0 rounded-full bg-accent" />
+                                        <span>
+                                            <WithCode text={s} />
+                                        </span>
+                                    </li>
+                                ))}
+                            </ul>
+                        )}
+                    </Point>
+                    <Point nomor="03" label="Hasil">
+                        {p.result}
+                    </Point>
+                </dl>
+
+                <div className="reveal mt-12 flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
+                    <div>
                         <p className={kecil}>Tech stack</p>
-                        <ul className="mt-3 flex flex-wrap gap-1.5">
+                        <ul className="mt-4 flex max-w-3xl flex-wrap gap-2">
                             {p.tech.map((t) => (
                                 <li key={t} className={tag}>
                                     {t}
@@ -107,7 +120,7 @@ export function ProjectCard({ project: p, index }: Props) {
                     </div>
 
                     {(p.links.demo || p.links.github) && (
-                        <div className="mt-8 flex flex-wrap gap-3 pt-1 print:hidden">
+                        <div className="flex shrink-0 flex-wrap gap-3 print:hidden">
                             {p.links.demo && (
                                 <a href={p.links.demo} target="_blank" rel="noopener noreferrer" className={btn.primary}>
                                     Buka aplikasi
@@ -125,28 +138,26 @@ export function ProjectCard({ project: p, index }: Props) {
                         </div>
                     )}
                 </div>
-            </div>
 
-            <details className="border-t border-line">
-                <summary className="flex cursor-pointer items-center gap-2.5 px-6 py-4 text-sm font-semibold text-muted transition-colors hover:text-fg sm:px-8 lg:px-10">
-                    <Icon name="layers" className="size-4 text-accent" />
-                    Lihat lapisan stack
-                    <Icon name="chevronDown" className="chev ml-auto size-4 transition-transform" />
-                </summary>
-                <div className="px-6 pb-6 sm:px-8 lg:px-10 lg:pb-8">
-                    <dl className="grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-2 lg:grid-cols-5">
+                <details className="mt-10 rounded-2xl border border-line bg-surface/60">
+                    <summary className="flex cursor-pointer items-center gap-3 px-5 py-4 text-sm font-semibold text-muted transition-colors hover:text-fg sm:px-6">
+                        <Icon name="layers" className="size-4 text-accent" />
+                        Lihat lapisan stack
+                        <Icon name="chevronDown" className="chev ml-auto size-4 transition-transform" />
+                    </summary>
+                    <dl className="grid gap-px border-t border-line bg-line sm:grid-cols-2 lg:grid-cols-5">
                         {p.layers.map((l, i) => (
-                            <div key={l.name} className="bg-surface-2 p-4">
+                            <div key={l.name} className="bg-surface p-5">
                                 <dt className={kecil}>
-                                    {i + 1}. {l.name}
+                                    {dua(i + 1)} · {l.name}
                                 </dt>
-                                <dd className="mt-2 text-sm leading-6 font-medium">{l.text}</dd>
+                                <dd className="mt-3 text-sm leading-6 font-medium">{l.text}</dd>
                                 {l.detail && <dd className="mt-1 text-sm leading-6 text-muted">{l.detail}</dd>}
                             </div>
                         ))}
                     </dl>
-                </div>
-            </details>
+                </details>
+            </div>
         </article>
     )
 }

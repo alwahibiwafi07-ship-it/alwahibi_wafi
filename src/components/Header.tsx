@@ -3,7 +3,6 @@ import { profile } from '../data/profile'
 import { useActiveSection } from '../hooks/useActiveSection'
 import { Icon } from './Icon'
 import { Logo } from './Logo'
-import { ThemeToggle } from './ThemeToggle'
 import { btn } from './ui'
 
 const links = [
@@ -38,14 +37,14 @@ export function Header() {
     }, [open])
 
     //menu hp terbuka = latar padat, sudah discroll = latar agak tembus + blur
-    const latar = open ? 'border-line bg-bg' : scrolled ? 'border-line bg-bg/85 backdrop-blur-md' : 'border-transparent'
+    const latar = open ? 'border-line bg-bg' : scrolled ? 'border-line bg-bg/70 backdrop-blur-xl' : 'border-transparent'
 
     return (
         <header className={`fixed inset-x-0 top-0 z-50 border-b transition-colors duration-300 print:hidden ${latar}`}>
             <div className="wrap flex h-16 items-center justify-between gap-4">
-                <a href="#beranda" className="flex items-center gap-2.5 font-semibold tracking-tight">
+                <a href="#beranda" className="flex items-center gap-3">
                     <Logo />
-                    <span>{profile.identity.name}</span>
+                    <span className="font-display text-xl">{profile.identity.name}</span>
                 </a>
 
                 <nav aria-label="Navigasi utama" className="hidden md:block">
@@ -55,11 +54,17 @@ export function Header() {
                                 <a
                                     href={`#${l.id}`}
                                     aria-current={active === l.id ? 'true' : undefined}
-                                    className={`rounded-full px-3.5 py-2 text-sm font-medium transition-colors ${
-                                        active === l.id ? 'bg-surface-2 text-fg' : 'text-muted hover:text-fg'
+                                    className={`relative px-3.5 py-2 text-sm font-medium transition-colors ${
+                                        active === l.id ? 'text-fg' : 'text-muted hover:text-fg'
                                     }`}
                                 >
                                     {l.label}
+                                    {active === l.id && (
+                                        <span
+                                            aria-hidden="true"
+                                            className="absolute bottom-0 left-1/2 size-1 -translate-x-1/2 rounded-full bg-accent shadow-[0_0_8px_2px_rgb(var(--lamp)/0.7)]"
+                                        />
+                                    )}
                                 </a>
                             </li>
                         ))}
@@ -67,7 +72,6 @@ export function Header() {
                 </nav>
 
                 <div className="flex items-center gap-2">
-                    <ThemeToggle />
                     <a href="#kontak" className={`${btn.small} max-sm:hidden`}>
                         Hubungi saya
                     </a>
@@ -76,7 +80,7 @@ export function Header() {
                         onClick={() => setOpen(!open)}
                         aria-expanded={open}
                         aria-controls="menu-hp"
-                        className="grid size-10 place-items-center rounded-full border border-line text-fg md:hidden"
+                        className="grid size-10 place-items-center rounded-full border border-line-strong text-fg md:hidden"
                     >
                         <Icon name={open ? 'close' : 'menu'} />
                         <span className="sr-only">{open ? 'Tutup menu' : 'Buka menu'}</span>
@@ -92,7 +96,7 @@ export function Header() {
                                 <a
                                     href={`#${l.id}`}
                                     onClick={() => setOpen(false)}
-                                    className="block rounded-xl px-3 py-3 text-base font-medium hover:bg-surface-2"
+                                    className="font-display block rounded-xl px-3 py-2.5 text-3xl hover:text-accent"
                                 >
                                     {l.label}
                                 </a>

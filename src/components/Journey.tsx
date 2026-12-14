@@ -1,22 +1,9 @@
-import { useState, type ReactNode } from 'react'
+import { useState } from 'react'
 import { profile } from '../data/profile'
-import { Icon, type IconName } from './Icon'
+import { Icon } from './Icon'
 import { Lightbox } from './Lightbox'
 import { Section } from './Section'
-
-function Card({ icon, title, children }: { icon: IconName; title: string; children: ReactNode }) {
-    return (
-        <div className="reveal rounded-3xl border border-line bg-surface p-6 sm:p-8">
-            <h3 className="flex items-center gap-3 text-lg font-semibold">
-                <span className="grid size-10 place-items-center rounded-xl bg-accent-soft text-accent-ink">
-                    <Icon name={icon} className="size-5" />
-                </span>
-                {title}
-            </h3>
-            <div className="mt-7">{children}</div>
-        </div>
-    )
-}
+import { kecil } from './ui'
 
 function Certificate() {
     const [besar, setBesar] = useState(false)
@@ -24,11 +11,12 @@ function Certificate() {
     if (!c) return null
 
     return (
-        <Card icon="award" title="Sertifikat">
+        <div className="reveal rounded-2xl border border-line bg-surface p-5 sm:p-6">
+            <p className={kecil}>Sertifikat</p>
             <button
                 type="button"
                 onClick={() => setBesar(true)}
-                className="group flex w-full cursor-zoom-in flex-col gap-4 text-left sm:flex-row sm:items-center"
+                className="group mt-5 flex w-full cursor-zoom-in flex-col gap-5 text-left sm:flex-row sm:items-center"
             >
                 <img
                     src={c.thumb}
@@ -37,7 +25,7 @@ function Certificate() {
                     alt={c.alt}
                     loading="lazy"
                     decoding="async"
-                    className="w-full rounded-xl border border-line object-cover transition-transform group-hover:scale-[1.02] sm:w-44"
+                    className="w-full rounded-lg border border-line object-cover transition duration-500 group-hover:scale-[1.02] sm:w-48"
                 />
                 <span>
                     <span className="block font-semibold">{c.title}</span>
@@ -55,8 +43,9 @@ function Certificate() {
                 alt={c.alt}
                 width={c.width}
                 height={c.height}
+                caption={c.title}
             />
-        </Card>
+        </div>
     )
 }
 
@@ -64,58 +53,76 @@ export function Journey() {
     const { experience, education, selfTaught } = profile
 
     return (
-        <Section id="pengalaman" nomor="03" label="Pengalaman" judul="Pengalaman & pendidikan">
-            <div className="grid items-start gap-6 lg:grid-cols-2">
+        <Section id="pengalaman" nomor="03" label="Pengalaman" judul="Pengalaman &" aksen="pendidikan">
+            <div className="grid items-start gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16">
                 <div className="flex flex-col gap-6">
-                    <Card icon="briefcase" title="Pengalaman">
-                        {experience.map((e) => (
-                            <div key={e.id}>
-                                <p className="font-mono text-sm text-muted">{e.period}</p>
-                                <h4 className="mt-2 text-xl font-semibold tracking-tight">{e.role}</h4>
-                                <p className="mt-1 text-muted">
-                                    {e.org} · {e.place}
-                                </p>
-                                <ul className="mt-5 space-y-3">
-                                    {e.points.map((pt) => (
-                                        <li key={pt} className="flex gap-3 leading-7">
-                                            <span aria-hidden="true" className="mt-3 size-1.5 shrink-0 rounded-full bg-accent" />
-                                            {pt}
-                                        </li>
-                                    ))}
-                                </ul>
-                            </div>
-                        ))}
-                    </Card>
+                    {experience.map((e) => (
+                        <article
+                            key={e.id}
+                            className="reveal relative overflow-hidden rounded-2xl border border-line bg-surface p-6 sm:p-8"
+                        >
+                            <div
+                                aria-hidden="true"
+                                className="absolute -top-24 -right-24 size-64 rounded-full bg-[radial-gradient(closest-side,rgb(var(--lamp)/0.22),transparent)]"
+                            />
+                            <p className={`${kecil} relative flex items-center gap-3`}>
+                                <Icon name="briefcase" className="size-4 text-accent" />
+                                Pengalaman kerja
+                            </p>
+                            <p className="relative mt-6 font-mono text-sm text-accent-ink">{e.period}</p>
+                            <h3 className="font-display relative mt-2 text-4xl leading-tight sm:text-5xl">{e.role}</h3>
+                            <p className="relative mt-2 text-muted">
+                                {e.org} · {e.place}
+                            </p>
+                            <ul className="relative mt-7 space-y-3 border-t border-line pt-6">
+                                {e.points.map((pt) => (
+                                    <li key={pt} className="flex gap-3 leading-7 text-fg/90">
+                                        <span aria-hidden="true" className="mt-3 size-1 shrink-0 rounded-full bg-accent" />
+                                        {pt}
+                                    </li>
+                                ))}
+                            </ul>
+                        </article>
+                    ))}
                     <Certificate />
                 </div>
 
-                <Card icon="cap" title="Pendidikan">
-                    <ol>
+                <div className="reveal">
+                    <h3 className={`${kecil} flex items-center gap-3`}>
+                        <Icon name="cap" className="size-4 text-accent" />
+                        Pendidikan
+                    </h3>
+                    <ol className="mt-8">
                         {education.map((ed, i) => {
                             const terbaru = i === 0
                             return (
-                                <li key={ed.id} className="relative pb-8 pl-8 last:pb-0">
+                                <li key={ed.id} className="relative pb-10 pl-9 last:pb-0">
                                     {i < education.length - 1 && (
-                                        <span aria-hidden="true" className="absolute top-5 bottom-0 left-[5px] w-px bg-line" />
+                                        <span
+                                            aria-hidden="true"
+                                            className="absolute top-4 bottom-0 left-[5px] w-px bg-linear-to-b from-accent/50 to-line"
+                                        />
                                     )}
                                     <span
                                         aria-hidden="true"
-                                        className={`absolute top-1.5 left-0 size-[11px] rounded-full border-2 ${
-                                            terbaru ? 'border-accent bg-accent' : 'border-line bg-surface'
+                                        className={`absolute top-1.5 left-0 size-[11px] rounded-full ${
+                                            terbaru
+                                                ? 'bg-accent shadow-[0_0_14px_3px_rgb(var(--lamp)/0.6)]'
+                                                : 'border border-line-strong bg-bg'
                                         }`}
                                     />
-                                    {ed.period && <p className="font-mono text-sm text-muted">{ed.period}</p>}
-                                    <h4 className={`text-lg font-semibold tracking-tight ${ed.period ? 'mt-1.5' : ''}`}>
+                                    {ed.period && <p className="font-mono text-sm text-faint">{ed.period}</p>}
+                                    <h4 className={`font-display text-3xl leading-tight ${ed.period ? 'mt-1.5' : ''}`}>
                                         {ed.name}
                                     </h4>
-                                    <p className="mt-0.5 text-muted">{[ed.org, ed.place].filter(Boolean).join(' · ')}</p>
-                                    {ed.detail && <p className="mt-2 leading-7">{ed.detail}</p>}
+                                    <p className="mt-1 text-muted">{[ed.org, ed.place].filter(Boolean).join(' · ')}</p>
+                                    {ed.detail && <p className="mt-2 leading-7 text-fg/90">{ed.detail}</p>}
                                 </li>
                             )
                         })}
                     </ol>
-                    <p className="mt-8 rounded-2xl bg-surface-2 px-5 py-4 text-muted">{selfTaught}</p>
-                </Card>
+                    <p className="mt-10 border-l-2 border-accent/60 pl-5 text-muted italic">{selfTaught}</p>
+                </div>
             </div>
         </Section>
     )

@@ -10,8 +10,8 @@
             content="Portofolio Alwahibi Wafi, fullstack developer asal Solok, Sumatera Barat, kini tinggal di Depok. Membangun aplikasi web utuh, dari database sampai tampilan."
         />
         <meta name="author" content="Alwahibi Wafi" />
-        <meta name="theme-color" content="#faf8f5" media="(prefers-color-scheme: light)" />
-        <meta name="theme-color" content="#0f0e0d" media="(prefers-color-scheme: dark)" />
+        <meta name="theme-color" content="#0d0c0d" />
+        <meta name="color-scheme" content="dark" />
         <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 
         <!-- pratinjau saat link dibagikan (LinkedIn, WhatsApp, dll) -->
@@ -32,16 +32,6 @@
         <meta name="twitter:card" content="summary_large_image" />
         <!--seo-->
 
-        <script>
-            //pasang tema sebelum halaman tampil supaya tidak berkedip
-            ;(function () {
-                try {
-                    var t = localStorage.getItem('tema')
-                    var gelap = t ? t === 'gelap' : matchMedia('(prefers-color-scheme: dark)').matches
-                    document.documentElement.classList.toggle('dark', gelap)
-                } catch (e) {}
-            })()
-        </script>
     </head>
     <body>
         <div id="root"><!--app-html--></div>

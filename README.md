@@ -1,7 +1,8 @@
 # Portofolio Alwahibi Wafi
 
 Website portofolio pribadi: profil, proyek unggulan, keahlian, pengalaman, dan kontak.
-Satu halaman, ada tema terang & gelap, rapi di HP, dan bisa dicetak.
+Satu halaman bertema gelap sinematik (warna diambil dari foto profil: latar arang dan
+cahaya lampu keemasan), rapi di HP, dan bisa dicetak.
 
 Dibangun dengan **React 19, TypeScript, Vite, dan Tailwind CSS 4**.
 
@@ -47,20 +48,22 @@ Ubah di sana, komponen akan ikut berubah.
 | Yang diubah | Tempatnya |
 |---|---|
 | Teks, proyek, skill, pendidikan | `src/data/profile.json` |
-| Warna tema terang/gelap | variabel di `src/index.css` |
+| Warna tema | variabel di `:root` pada `src/index.css` |
 | Judul tab & deskripsi Google | `index.html` (samakan dengan `seo` di profile.json) |
 | Gambar | taruh file asli di `assets/`, lalu `npm run gambar` |
+| Screenshot proyek | file `.jpg` di `assets/proyek/`, lalu daftarkan di `images` proyeknya di profile.json (isi `w` & `h` sesuai ukuran file `-lg.webp`) |
 | Gambar pratinjau link | `scripts/og.html` (cara membuat ulang ada di dalam file) |
 
 `npm run gambar` memakai **ffmpeg** untuk mengubah gambar di `assets/` menjadi WebP kecil
-di `public/images/`.
+di `public/images/`. Screenshot proyek dibuat dua ukuran (`-sm` dan `-lg`); layar laptop
+maksimal 1440 px, layar HP maksimal 560 px.
 
 ## Struktur folder
 
 ```
 src/
   data/          profile.json (isi website) + tipe datanya
-  components/    bagian-bagian halaman (Hero, Projects, Skills, ...)
+  components/    bagian-bagian halaman (hero/, projects/, Skills, ...)
   hooks/         useActiveSection (menandai menu yang aktif)
   main.tsx       titik masuk di browser
   entry-server.tsx  dipakai saat prerender
@@ -69,8 +72,9 @@ assets/          gambar asli (sumber)
 public/images/   gambar hasil olahan yang dipakai website
 ```
 
-## Kredit foto
+## Sumber screenshot proyek
 
-Foto tempat di Sumatera Barat diambil dari Wikimedia Commons. Nama fotografer dan
-lisensinya tercantum di bawah tiap foto di website, dan lengkapnya ada di
-[`assets/sumbar/SUMBER-FOTO.md`](assets/sumbar/SUMBER-FOTO.md).
+- Awak Punyo: foto layar asli aplikasi dengan data contoh (`E:\Awak Punyo\demo-klien\tampilan`).
+  Gambar di `docs/mockup/` proyek itu buatan AI, jadi tidak dipakai.
+- Routinely: halaman depan dari demo online, sisanya dipotong dari rekaman layar asli
+  (30 Okt 2026). Layar pilih akun Google dan halaman Midtrans yang memuat data pribadi tidak dipakai.

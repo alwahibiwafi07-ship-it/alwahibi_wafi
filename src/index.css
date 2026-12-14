@@ -1,21 +1,21 @@
 @import 'tailwindcss';
 
-/* mode gelap aktif kalau <html> punya class "dark" */
-@custom-variant dark (&:where(.dark, .dark *));
-
 @theme {
     --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
     --font-mono: 'JetBrains Mono Variable', ui-monospace, SFMono-Regular, Menlo, monospace;
+    --font-display: 'Instrument Serif', ui-serif, Georgia, serif;
 }
 
-/* warna diambil dari variabel di bawah, jadi cukup ganti nilainya per tema */
+/* warna diambil dari variabel di bawah, jadi cukup ganti nilainya di satu tempat */
 @theme inline {
     --color-bg: var(--bg);
     --color-surface: var(--surface);
     --color-surface-2: var(--surface-2);
     --color-line: var(--line);
+    --color-line-strong: var(--line-strong);
     --color-fg: var(--fg);
     --color-muted: var(--muted);
+    --color-faint: var(--faint);
     --color-accent: var(--accent);
     --color-accent-hover: var(--accent-hover);
     --color-accent-fg: var(--accent-fg);
@@ -25,43 +25,29 @@
     --color-ok-ink: var(--ok-ink);
 }
 
-/* tema terang: abu-abu hangat + aksen amber (cahaya lampu di foto) */
+/*
+ * tema diambil dari foto profil: latar arang gelap, kemeja hitam,
+ * dan cahaya lampu kuning-jingga di sisi kiri foto
+ */
 :root {
-    --bg: #faf8f5;
-    --surface: #ffffff;
-    --surface-2: #f4f1ec;
-    --line: #e7e1d8;
-    --fg: #1c1917;
-    --muted: #57534e;
-    --accent: #b45309;
-    --accent-hover: #92400e;
-    --accent-fg: #ffffff;
-    --accent-soft: #fef3c7;
-    --accent-ink: #92400e;
-    --ok-soft: #dcfce7;
-    --ok-ink: #166534;
-    --glow: rgb(245 158 11 / 0.3);
-    --dot: #e2dbd0;
-    color-scheme: light;
-}
-
-/* tema gelap */
-.dark {
-    --bg: #0f0e0d;
-    --surface: #181614;
-    --surface-2: #1f1d1a;
-    --line: #2e2a26;
-    --fg: #f5f3ef;
-    --muted: #a8a29e;
-    --accent: #fbbf24;
-    --accent-hover: #fcd34d;
-    --accent-fg: #1c1917;
-    --accent-soft: #2b2213;
-    --accent-ink: #fcd34d;
-    --ok-soft: #122a1b;
+    --bg: #0d0c0d;
+    --surface: #141214;
+    --surface-2: #1c191b;
+    --line: rgb(255 232 205 / 0.09);
+    --line-strong: rgb(255 232 205 / 0.17);
+    --fg: #f3eee8;
+    --muted: #a69e97;
+    --faint: #8b837c;
+    --accent: #f0a456;
+    --accent-hover: #ffc27e;
+    --accent-fg: #1a1008;
+    --accent-soft: rgb(240 164 86 / 0.12);
+    --accent-ink: #ffc98f;
+    --ok-soft: rgb(74 222 128 / 0.12);
     --ok-ink: #86efac;
-    --glow: rgb(245 158 11 / 0.2);
-    --dot: #26231f;
+    /* warna cahaya lampu, ditulis r g b supaya bisa diberi transparansi */
+    --lamp: 240 164 86;
+    --lamp-hot: 255 214 160;
     color-scheme: dark;
 }
 
@@ -78,11 +64,12 @@
         font-feature-settings: 'cv11', 'ss01';
         -webkit-font-smoothing: antialiased;
         -moz-osx-font-smoothing: grayscale;
+        overflow-x: clip;
     }
 
     ::selection {
-        background: var(--accent-soft);
-        color: var(--accent-ink);
+        background: rgb(var(--lamp) / 0.3);
+        color: #fff;
     }
 
     :focus-visible {
@@ -93,36 +80,73 @@
 
     code {
         font-family: var(--font-mono);
-        font-size: 0.875em;
+        font-size: 0.85em;
         padding: 0.1em 0.35em;
         border-radius: 0.35em;
         background: var(--surface-2);
         border: 1px solid var(--line);
+        color: var(--accent-ink);
     }
 }
 
 /* lebar isi halaman */
 @utility wrap {
     width: 100%;
-    max-width: 72rem;
+    max-width: 76rem;
     margin-inline: auto;
-    padding-inline: 1.25rem;
+    padding-inline: var(--pad);
+}
 
-    @media (width >= 40rem) {
-        padding-inline: 2rem;
+:root {
+    --pad: 1.25rem;
+}
+@media (width >= 40rem) {
+    :root {
+        --pad: 2rem;
     }
 }
 
-/* pola titik tipis di belakang bagian pembuka */
-@utility dots {
-    background-image: radial-gradient(var(--dot) 1px, transparent 1px);
-    background-size: 22px 22px;
-    mask-image: radial-gradient(ellipse 70% 60% at 50% 0%, #000 40%, transparent 100%);
+/* huruf judul: serif ramping seperti judul film */
+@utility font-display {
+    font-family: var(--font-display);
+    font-weight: 400;
+    letter-spacing: -0.01em;
 }
 
-/* cahaya hangat di belakang foto */
-@utility glow {
-    background: radial-gradient(closest-side, var(--glow), transparent);
+/* teks berwarna emas cair, warnanya bergeser pelan */
+@utility molten {
+    background-image: linear-gradient(
+        100deg,
+        #ffe6c2 0%,
+        #f6b066 22%,
+        #d9772f 45%,
+        #ffd8a1 62%,
+        #f0a456 80%,
+        #c8682a 100%
+    );
+    background-size: 220% 100%;
+    background-position: 0% 50%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+/* garis tipis yang memudar di kedua ujung */
+@utility hairline {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--line-strong) 20%, var(--line-strong) 80%, transparent);
+}
+
+/* angka besar bergaris luar */
+@utility outline-num {
+    color: transparent;
+    -webkit-text-stroke: 1px rgb(var(--lamp) / 0.45);
+}
+
+/* sorot lampu dari atas, dipakai di pembuka & tiap bagian */
+@utility spotlight {
+    background: radial-gradient(ellipse 45% 50% at 50% 35%, rgb(var(--lamp) / 0.13), transparent 70%);
+    mask-image: linear-gradient(to bottom, transparent, #000 35%, #000 60%, transparent);
 }
 
 /* tautan "langsung ke konten" untuk pengguna keyboard */
@@ -142,19 +166,140 @@
     top: 1rem;
 }
 
-/* animasi masuk: hanya kalau pengguna tidak minta kurangi gerakan */
+/* butiran film tipis di seluruh layar */
+.grain {
+    position: fixed;
+    inset: 0;
+    z-index: 70;
+    pointer-events: none;
+    opacity: 0.07;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ---------- panggung pembuka ---------- */
+
+/* foto memudar ke gelap di bagian tepi, seperti tokoh muncul dari kegelapan */
+.portrait {
+    mask-image:
+        linear-gradient(to right, transparent, #000 26%, #000 74%, transparent),
+        linear-gradient(to bottom, transparent, #000 18%, #000 62%, transparent);
+    mask-composite: intersect;
+    filter: contrast(1.06) brightness(0.94);
+}
+
+/* berkas cahaya kerucut dari atas */
+.beam {
+    background: conic-gradient(
+        from 180deg at 50% 0%,
+        transparent 158deg,
+        rgb(var(--lamp) / 0.1) 170deg,
+        rgb(var(--lamp-hot) / 0.2) 180deg,
+        rgb(var(--lamp) / 0.1) 190deg,
+        transparent 202deg
+    );
+    mask-image: linear-gradient(to bottom, #000 10%, transparent 90%);
+}
+
+/* kabut hangat */
+.fog {
+    background: radial-gradient(closest-side, rgb(var(--lamp) / 0.16), transparent);
+}
+
+/* cincin orbit di belakang foto, berputar pada titik tengah svg */
+.ring {
+    transform-box: view-box;
+    transform-origin: 50% 50%;
+}
+
+/* bara kecil yang melayang */
+.ember {
+    position: absolute;
+    border-radius: 9999px;
+    background: rgb(var(--lamp-hot));
+    box-shadow: 0 0 8px 2px rgb(var(--lamp) / 0.6);
+    opacity: 0;
+}
+
+/* ---------- galeri geser ---------- */
+
+.strip {
+    --strip-h: clamp(13rem, 58vw, 27rem);
+    padding-inline: max(var(--pad), calc((100% - 76rem) / 2 + var(--pad)));
+    scroll-padding-inline: max(var(--pad), calc((100% - 76rem) / 2 + var(--pad)));
+    scrollbar-width: none;
+}
+.strip::-webkit-scrollbar {
+    display: none;
+}
+
+/* kartu judul di awal galeri: tulisan berdiri */
+.vertical {
+    writing-mode: vertical-rl;
+}
+
+/* ---------- animasi (hanya kalau pengguna tidak minta kurangi gerakan) ---------- */
+
 @media (prefers-reduced-motion: no-preference) {
+    /* layar dibuka seperti film: bilah hitam atas & bawah menyingkir */
+    .letterbox::before,
+    .letterbox::after {
+        content: '';
+        position: fixed;
+        inset-inline: 0;
+        z-index: 80;
+        height: 50vh;
+        background: #000;
+        pointer-events: none;
+        animation: open-bar 1.5s cubic-bezier(0.7, 0, 0.2, 1) 0.15s both;
+    }
+    .letterbox::before {
+        top: 0;
+        transform-origin: top;
+    }
+    .letterbox::after {
+        bottom: 0;
+        transform-origin: bottom;
+    }
+
     .rise {
-        animation: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
-        animation-delay: var(--d, 0ms);
+        animation: rise 1s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+        animation-delay: calc(var(--d, 0ms) + 700ms);
+    }
+
+    .molten {
+        animation: molten 10s ease-in-out infinite alternate;
+    }
+
+    .spin {
+        animation: spin var(--t, 40s) linear infinite;
+    }
+    .spin-rev {
+        animation: spin var(--t, 60s) linear infinite reverse;
+    }
+
+    .fog {
+        animation: drift var(--t, 22s) ease-in-out infinite alternate;
+    }
+
+    .beam {
+        animation: flicker 7s ease-in-out infinite;
+    }
+
+    .ember {
+        animation: ember var(--t, 9s) linear infinite;
+        animation-delay: var(--d, 0s);
+    }
+
+    .glow-pulse {
+        animation: glow-pulse 4s ease-in-out infinite;
     }
 
     /* muncul saat discroll, browser lama tetap menampilkan isi tanpa animasi */
     @supports (animation-timeline: view()) {
         .reveal {
-            animation: rise linear both;
+            animation: emerge linear both;
             animation-timeline: view();
-            animation-range: entry 0% entry 30%;
+            animation-range: entry 0% entry 35%;
         }
     }
 }
@@ -163,16 +308,102 @@
     html {
         scroll-behavior: auto;
     }
+    .ember {
+        display: none;
+    }
+}
+
+@keyframes open-bar {
+    0%,
+    25% {
+        transform: scaleY(1);
+    }
+    to {
+        transform: scaleY(0);
+    }
 }
 
 @keyframes rise {
     from {
         opacity: 0;
-        transform: translateY(22px);
+        transform: translateY(26px);
     }
     to {
         opacity: 1;
         transform: none;
+    }
+}
+
+/* keluar dari gelap: redup & sedikit turun, lalu terang */
+@keyframes emerge {
+    from {
+        opacity: 0;
+        transform: translateY(34px);
+    }
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+@keyframes molten {
+    to {
+        background-position: 100% 50%;
+    }
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(1turn);
+    }
+}
+
+@keyframes drift {
+    from {
+        transform: translate3d(-6%, 0, 0) scale(1);
+    }
+    to {
+        transform: translate3d(6%, -4%, 0) scale(1.12);
+    }
+}
+
+@keyframes flicker {
+    0%,
+    100% {
+        opacity: 1;
+    }
+    45% {
+        opacity: 0.75;
+    }
+    55% {
+        opacity: 0.9;
+    }
+}
+
+@keyframes ember {
+    0% {
+        opacity: 0;
+        transform: translate3d(0, 0, 0);
+    }
+    15% {
+        opacity: 0.9;
+    }
+    80% {
+        opacity: 0.5;
+    }
+    100% {
+        opacity: 0;
+        transform: translate3d(var(--x, 20px), -46vh, 0);
+    }
+}
+
+@keyframes glow-pulse {
+    0%,
+    100% {
+        opacity: 0.55;
+    }
+    50% {
+        opacity: 1;
     }
 }
 
@@ -189,26 +420,36 @@ details[open] .chev {
 
 /* latar gelap di belakang gambar yang diperbesar */
 dialog::backdrop {
-    background: rgb(12 10 9 / 0.8);
-    backdrop-filter: blur(4px);
+    background: rgb(5 4 4 / 0.9);
+    backdrop-filter: blur(6px);
 }
 
-/* saat dicetak: selalu tema terang, tanpa animasi */
+/* saat dicetak: latar putih, tanpa efek */
 @media print {
-    :root,
-    .dark {
+    :root {
         --bg: #fff;
         --surface: #fff;
         --surface-2: #fff;
         --line: #d6d3d1;
+        --line-strong: #a8a29e;
         --fg: #000;
         --muted: #333;
+        --faint: #555;
         --accent: #92400e;
         --accent-soft: #fff;
         --accent-ink: #92400e;
         --ok-soft: #fff;
         --ok-ink: #166534;
         color-scheme: light;
+    }
+    .grain,
+    .letterbox::before,
+    .letterbox::after {
+        display: none;
+    }
+    .molten {
+        color: #92400e;
+        background: none;
     }
     .rise,
     .reveal {
