@@ -1,0 +1,10 @@
+node_modules
+dist
+dist-ssr
+*.log
+.env
+.env.*
+.playwright-mcp
+
+#setelan lokal claude code
+.claude/

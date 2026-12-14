@@ -1,0 +1,18 @@
+import { profile } from '../data/profile'
+import { Icon } from './Icon'
+
+export function Footer() {
+    return (
+        <footer className="border-t border-line py-10">
+            <div className="wrap flex flex-col gap-4 text-sm text-muted sm:flex-row sm:items-center sm:justify-between">
+                <p>
+                    © 2026 {profile.identity.name}. Dibangun dengan React, TypeScript, dan Tailwind CSS.
+                </p>
+                <a href="#beranda" className="inline-flex items-center gap-1.5 font-medium hover:text-fg print:hidden">
+                    Kembali ke atas
+                    <Icon name="arrowUp" className="size-4" />
+                </a>
+            </div>
+        </footer>
+    )
+}

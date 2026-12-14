@@ -1,0 +1,217 @@
+@import 'tailwindcss';
+
+/* mode gelap aktif kalau <html> punya class "dark" */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+    --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono Variable', ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+/* warna diambil dari variabel di bawah, jadi cukup ganti nilainya per tema */
+@theme inline {
+    --color-bg: var(--bg);
+    --color-surface: var(--surface);
+    --color-surface-2: var(--surface-2);
+    --color-line: var(--line);
+    --color-fg: var(--fg);
+    --color-muted: var(--muted);
+    --color-accent: var(--accent);
+    --color-accent-hover: var(--accent-hover);
+    --color-accent-fg: var(--accent-fg);
+    --color-accent-soft: var(--accent-soft);
+    --color-accent-ink: var(--accent-ink);
+    --color-ok-soft: var(--ok-soft);
+    --color-ok-ink: var(--ok-ink);
+}
+
+/* tema terang: abu-abu hangat + aksen amber (cahaya lampu di foto) */
+:root {
+    --bg: #faf8f5;
+    --surface: #ffffff;
+    --surface-2: #f4f1ec;
+    --line: #e7e1d8;
+    --fg: #1c1917;
+    --muted: #57534e;
+    --accent: #b45309;
+    --accent-hover: #92400e;
+    --accent-fg: #ffffff;
+    --accent-soft: #fef3c7;
+    --accent-ink: #92400e;
+    --ok-soft: #dcfce7;
+    --ok-ink: #166534;
+    --glow: rgb(245 158 11 / 0.3);
+    --dot: #e2dbd0;
+    color-scheme: light;
+}
+
+/* tema gelap */
+.dark {
+    --bg: #0f0e0d;
+    --surface: #181614;
+    --surface-2: #1f1d1a;
+    --line: #2e2a26;
+    --fg: #f5f3ef;
+    --muted: #a8a29e;
+    --accent: #fbbf24;
+    --accent-hover: #fcd34d;
+    --accent-fg: #1c1917;
+    --accent-soft: #2b2213;
+    --accent-ink: #fcd34d;
+    --ok-soft: #122a1b;
+    --ok-ink: #86efac;
+    --glow: rgb(245 158 11 / 0.2);
+    --dot: #26231f;
+    color-scheme: dark;
+}
+
+@layer base {
+    html {
+        background: var(--bg);
+        color: var(--fg);
+        scroll-behavior: smooth;
+        -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+        font-family: var(--font-sans);
+        font-feature-settings: 'cv11', 'ss01';
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+    }
+
+    ::selection {
+        background: var(--accent-soft);
+        color: var(--accent-ink);
+    }
+
+    :focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 3px;
+        border-radius: 6px;
+    }
+
+    code {
+        font-family: var(--font-mono);
+        font-size: 0.875em;
+        padding: 0.1em 0.35em;
+        border-radius: 0.35em;
+        background: var(--surface-2);
+        border: 1px solid var(--line);
+    }
+}
+
+/* lebar isi halaman */
+@utility wrap {
+    width: 100%;
+    max-width: 72rem;
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+
+    @media (width >= 40rem) {
+        padding-inline: 2rem;
+    }
+}
+
+/* pola titik tipis di belakang bagian pembuka */
+@utility dots {
+    background-image: radial-gradient(var(--dot) 1px, transparent 1px);
+    background-size: 22px 22px;
+    mask-image: radial-gradient(ellipse 70% 60% at 50% 0%, #000 40%, transparent 100%);
+}
+
+/* cahaya hangat di belakang foto */
+@utility glow {
+    background: radial-gradient(closest-side, var(--glow), transparent);
+}
+
+/* tautan "langsung ke konten" untuk pengguna keyboard */
+.skip-link {
+    position: fixed;
+    left: 1rem;
+    top: -4rem;
+    z-index: 100;
+    padding: 0.6rem 1rem;
+    border-radius: 0.6rem;
+    background: var(--accent);
+    color: var(--accent-fg);
+    font-weight: 600;
+    transition: top 0.15s;
+}
+.skip-link:focus {
+    top: 1rem;
+}
+
+/* animasi masuk: hanya kalau pengguna tidak minta kurangi gerakan */
+@media (prefers-reduced-motion: no-preference) {
+    .rise {
+        animation: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+        animation-delay: var(--d, 0ms);
+    }
+
+    /* muncul saat discroll, browser lama tetap menampilkan isi tanpa animasi */
+    @supports (animation-timeline: view()) {
+        .reveal {
+            animation: rise linear both;
+            animation-timeline: view();
+            animation-range: entry 0% entry 30%;
+        }
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+}
+
+@keyframes rise {
+    from {
+        opacity: 0;
+        transform: translateY(22px);
+    }
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+/* panah kecil di <details> */
+details > summary {
+    list-style: none;
+}
+details > summary::-webkit-details-marker {
+    display: none;
+}
+details[open] .chev {
+    transform: rotate(180deg);
+}
+
+/* latar gelap di belakang gambar yang diperbesar */
+dialog::backdrop {
+    background: rgb(12 10 9 / 0.8);
+    backdrop-filter: blur(4px);
+}
+
+/* saat dicetak: selalu tema terang, tanpa animasi */
+@media print {
+    :root,
+    .dark {
+        --bg: #fff;
+        --surface: #fff;
+        --surface-2: #fff;
+        --line: #d6d3d1;
+        --fg: #000;
+        --muted: #333;
+        --accent: #92400e;
+        --accent-soft: #fff;
+        --accent-ink: #92400e;
+        --ok-soft: #fff;
+        --ok-ink: #166534;
+        color-scheme: light;
+    }
+    .rise,
+    .reveal {
+        animation: none !important;
+    }
+}

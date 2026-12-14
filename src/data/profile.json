@@ -1,0 +1,302 @@
+{
+    "identity": {
+        "name": "Alwahibi Wafi",
+        "role": "Fullstack Developer",
+        "headline": "Fullstack developer asal Solok, Sumatera Barat, kini tinggal di Depok.",
+        "summary": "Saya membangun aplikasi web utuh, dari database sampai tampilan.",
+        "summaryExample": "Contohnya aplikasi kasir dengan pembayaran QRIS dan aplikasi yang memakai AI.",
+        "coreStack": ["React", "TypeScript", "Node.js"],
+        "location": "Depok, Jawa Barat",
+        "origin": "Solok, Sumatera Barat",
+        "openTo": "Terbuka untuk posisi Junior Fullstack Developer, kerja penuh waktu (onsite/remote) maupun freelance.",
+        "openToShort": "Terbuka untuk posisi Junior Fullstack Developer",
+        "languages": [
+            { "name": "Indonesia", "level": "aktif" },
+            { "name": "Inggris", "level": "dasar" }
+        ],
+        "photo": {
+            "small": "/images/foto-profil-480.webp",
+            "large": "/images/foto-profil-880.webp",
+            "width": 880,
+            "height": 1056,
+            "alt": "Foto Alwahibi Wafi, berkacamata dan berkemeja hitam."
+        }
+    },
+    "seo": {
+        "title": "Alwahibi Wafi — Fullstack Developer",
+        "description": "Portofolio Alwahibi Wafi, fullstack developer asal Solok, Sumatera Barat, kini tinggal di Depok. Membangun aplikasi web utuh, dari database sampai tampilan."
+    },
+    "contacts": [
+        {
+            "id": "email",
+            "label": "Email",
+            "text": "alwahibiwafi07@gmail.com",
+            "href": "mailto:alwahibiwafi07@gmail.com"
+        },
+        {
+            "id": "linkedin",
+            "label": "LinkedIn",
+            "text": "linkedin.com/in/alwahibi-wafi-956649440",
+            "href": "https://linkedin.com/in/alwahibi-wafi-956649440"
+        },
+        {
+            "id": "github",
+            "label": "GitHub",
+            "text": "github.com/alwahibiwafi07-ship-it",
+            "href": "https://github.com/alwahibiwafi07-ship-it"
+        }
+    ],
+    "highlights": [
+        { "label": "Pengalaman", "value": "Magang Fullstack Developer, Dumbways Indonesia" },
+        { "label": "Pendidikan", "value": "Bootcamp Fullstack Developer Batch 69, lulus" },
+        { "label": "Domisili", "value": "Depok, Jawa Barat" },
+        { "label": "Siap bekerja", "value": "Onsite, remote, atau freelance" }
+    ],
+    "about": [
+        "Saya Alwahibi Wafi, fullstack developer asal Solok, Sumatera Barat, kini tinggal di Depok. Saya membangun aplikasi web utuh, dari database sampai tampilan.",
+        "Sebelum bootcamp, saya belajar pemrograman secara otodidak. Pada September 2026 saya masuk Bootcamp Fullstack Developer di Dumbways Indonesia (Batch 69) dan lulus, lalu lanjut magang sebagai Fullstack Developer Intern di tempat yang sama sampai Desember 2026.",
+        "Selama magang saya membangun aplikasi web fullstack di bawah bimbingan mentor, mulai dari desain antarmuka, REST API, sampai menyambungkan frontend dan backend. Saya juga terbiasa membuat desain UI dan desain presentasi."
+    ],
+    "skills": {
+        "mostUsed": ["TypeScript", "React", "Vite", "Tailwind CSS", "Node.js + Express", "Prisma", "PostgreSQL"],
+        "groups": [
+            { "id": "bahasa", "label": "Bahasa", "items": ["JavaScript", "TypeScript", "HTML", "CSS"] },
+            {
+                "id": "frontend",
+                "label": "Frontend",
+                "items": ["React", "Vite", "Next.js", "Tailwind CSS", "shadcn/ui", "Bootstrap", "React Router", "Zustand", "React Hook Form"]
+            },
+            {
+                "id": "backend",
+                "label": "Backend",
+                "items": ["Node.js", "Express 5", "REST API", "Prisma 7", "JWT", "bcrypt", "Zod", "Better Auth"]
+            },
+            { "id": "database", "label": "Database", "items": ["PostgreSQL (Docker & Neon)", "SQLite"] },
+            { "id": "deploy", "label": "Deploy & cloud", "items": ["Vercel", "GitHub Actions", "Cloudflare Workers", "Docker"] },
+            {
+                "id": "integrasi",
+                "label": "Integrasi API",
+                "items": ["Midtrans QRIS", "Claude API", "Gemini API", "Telegram Bot API", "Google Calendar API", "Bird (WhatsApp)"]
+            },
+            { "id": "tools", "label": "Tools", "items": ["Git", "GitHub", "Docker", "Postman", "pnpm"] },
+            { "id": "desain", "label": "Desain", "items": ["Desain UI", "Desain presentasi", "Canva"] }
+        ]
+    },
+    "projects": [
+        {
+            "id": "awak-punyo",
+            "title": "Awak Punyo",
+            "description": "Aplikasi kasir (POS) rumah makan Padang",
+            "period": "Nov–Des 2026",
+            "context": "Dibuat di Dumbways dan dinilai mentor",
+            "problem": "Rumah makan kecil butuh cara mencatat pesanan, menghitung total dengan pajak, menerima QRIS, dan memantau stok tanpa hitungan manual.",
+            "solution": "Aplikasi kasir dengan 2 peran.",
+            "solutionPoints": [
+                "Pemilik: dashboard, menu, kategori, stok, akun kasir, semua transaksi.",
+                "Kasir: catat pesanan, bayar tunai atau QRIS, cetak struk.",
+                "Harga, pajak 10%, dan total selalu dihitung ulang di server, jadi tidak bisa diakali dari browser.",
+                "Bayar tunai dalam satu `$transaction`: kalau stok habis di tengah jalan, semuanya dibatalkan.",
+                "Anti transaksi dobel lewat `clientRef`.",
+                "QRIS Midtrans: status dicek tiap 3 detik, stok baru berkurang setelah lunas."
+            ],
+            "result": "Aplikasi lengkap berjalan untuk dua peran. Lalu dikembangkan versi AI: asisten untuk pemilik (tanya-jawab penjualan, laporan mingguan/bulanan, saran jumlah masak besok) dan laporan tutup toko otomatis ke Telegram. Semua angka dihitung server, AI hanya merangkum.",
+            "tech": ["React", "Vite", "TypeScript", "Tailwind CSS", "shadcn/ui", "Express 5", "Prisma 7", "PostgreSQL", "Docker", "Midtrans", "Gemini API", "Telegram Bot API"],
+            "links": {
+                "demo": null,
+                "github": "https://github.com/alwahibiwafi07-ship-it/restoran_rumah_makan_padang"
+            },
+            "live": false,
+            "layers": [
+                { "name": "Desain UI", "text": "Layar kasir + dashboard pemilik", "detail": null },
+                { "name": "Database", "text": "PostgreSQL + Prisma 7", "detail": "Tabel User, Category, Menu, Transaction, TransactionItem, StockLog, AiReport" },
+                { "name": "Backend/API", "text": "Express 5, JWT, bcrypt, Zod, Midtrans QRIS, Gemini API, Telegram Bot API", "detail": null },
+                { "name": "Frontend", "text": "React, Vite, TypeScript, Tailwind, shadcn/ui", "detail": null },
+                { "name": "Deploy", "text": "Belum online", "detail": "Jalan di komputer, database di Docker" }
+            ],
+            "images": [
+                {
+                    "name": "awak-1",
+                    "alt": "Tangkapan layar kasir Awak Punyo: menu per kategori, pesanan makan di tempat dengan PB1 10 persen dan total tagihan (data contoh)."
+                },
+                {
+                    "name": "awak-2",
+                    "alt": "Tangkapan layar dashboard pemilik Awak Punyo: omzet hari ini, menu yang habis, menu terlaris, dan transaksi terbaru (data contoh)."
+                }
+            ],
+            "flow": []
+        },
+        {
+            "id": "routinely",
+            "title": "Routinely",
+            "description": "Kalender & pengingat berbasis AI",
+            "period": "Okt–Des 2026",
+            "context": "Awalnya tugas bootcamp, lalu dikembangkan jadi produk",
+            "problem": "Jadwal harian mudah terlupa, dan mencatatnya satu per satu terasa repot.",
+            "solution": "Jadwal bisa ditambah dengan bantuan AI (Gemini), sinkron ke Google Calendar, ada pengingat otomatis, login dengan akun Google, dan tema yang bisa diganti.",
+            "solutionPoints": [],
+            "result": "Sudah online di Vercel, lengkap dengan paket langganan berbayar lewat Midtrans, halaman privasi & syarat, dan bisa dipasang seperti aplikasi.",
+            "tech": ["Next.js 16", "React", "TypeScript", "Tailwind CSS", "Prisma 7", "PostgreSQL (Neon)", "Better Auth", "Vercel"],
+            "links": {
+                "demo": "https://app-routinely.vercel.app",
+                "github": "https://github.com/alwahibiwafi07-ship-it/app_routinely"
+            },
+            "live": true,
+            "layers": [
+                { "name": "Desain UI", "text": "Layar kalender, tambah jadwal pakai AI, paket langganan", "detail": null },
+                { "name": "Database", "text": "PostgreSQL di Neon + Prisma 7", "detail": "Tabel User, Session, Account, Jadwal, Kejadian, Langganan, Pembayaran" },
+                { "name": "Backend/API", "text": "Next.js 16, Better Auth (login Google), Gemini API, Google Calendar API, Midtrans", "detail": null },
+                { "name": "Frontend", "text": "Next.js, React, TypeScript, Tailwind", "detail": null },
+                { "name": "Deploy", "text": "Vercel", "detail": null }
+            ],
+            "images": [
+                {
+                    "name": "routinely-1",
+                    "alt": "Tangkapan layar halaman depan Routinely: kalimat sehari-hari diubah AI menjadi draf jadwal."
+                },
+                {
+                    "name": "routinely-2",
+                    "alt": "Tiga tangkapan layar aplikasi Routinely: AI membuat draf jadwal dari kalimat \"bayar kos tanggal 1 jam 4 sore\", jadwal tersimpan ke Google Calendar, lalu tampil di kalender."
+                }
+            ],
+            "flow": []
+        },
+        {
+            "id": "bot-wa",
+            "title": "Bot WhatsApp terintegrasi AI",
+            "description": "Bot yang membalas chat WhatsApp secara otomatis",
+            "period": "Des 2026",
+            "context": null,
+            "problem": "Membalas chat WhatsApp satu per satu memakan waktu, misalnya untuk layanan pelanggan toko.",
+            "solution": "Server menerima pesan WhatsApp lewat webhook Bird, bertanya ke Claude, lalu mengirim balasannya.",
+            "solutionPoints": [],
+            "result": "Bot membalas otomatis dan mengingat percakapan per nomor. Pesan palsu ditolak (verifikasi tanda tangan webhook), kiriman dobel diabaikan, dan jawaban panjang dipecah sesuai batas WhatsApp.",
+            "tech": ["Node.js", "Claude API", "Bird API (webhook)"],
+            "links": {
+                "demo": null,
+                "github": null
+            },
+            "live": false,
+            "layers": [
+                { "name": "Desain UI", "text": "Diagram alur pesan", "detail": null },
+                { "name": "Database", "text": "Tidak ada", "detail": "Riwayat chat per nomor disimpan di RAM" },
+                { "name": "Backend/API", "text": "Node.js, webhook Bird (cek tanda tangan), Claude API", "detail": null },
+                { "name": "Frontend", "text": "Tidak ada", "detail": "Lewat chat WhatsApp" },
+                { "name": "Deploy", "text": "Belum online", "detail": "Komputer + tunnel (cloudflared/ngrok)" }
+            ],
+            "images": [],
+            "flow": [
+                { "icon": "chat", "title": "Pesan WhatsApp masuk", "text": "Pelanggan mengirim chat seperti biasa." },
+                { "icon": "shield", "title": "Webhook Bird", "text": "Tanda tangan dicek, pesan palsu ditolak, kiriman dobel diabaikan." },
+                { "icon": "server", "title": "Server Node.js", "text": "Mengingat percakapan per nomor." },
+                { "icon": "sparkles", "title": "Claude API", "text": "Menyusun jawaban dari riwayat percakapan." },
+                { "icon": "send", "title": "Balasan terkirim", "text": "Jawaban panjang dipecah sesuai batas WhatsApp." }
+            ]
+        }
+    ],
+    "experience": [
+        {
+            "id": "magang",
+            "role": "Fullstack Developer Intern",
+            "org": "Dumbways Indonesia",
+            "place": "Tangerang Selatan",
+            "period": "November – 11 Desember 2026",
+            "points": [
+                "Membangun aplikasi web fullstack (React, TypeScript, Express, Prisma, PostgreSQL) di bawah bimbingan mentor.",
+                "Mengerjakan dari desain antarmuka, REST API, sampai menyambungkan frontend dan backend.",
+                "Version control dengan Git & GitHub."
+            ]
+        }
+    ],
+    "education": [
+        {
+            "id": "bootcamp",
+            "name": "Bootcamp Fullstack Developer",
+            "org": "Dumbways Indonesia",
+            "place": "Sawangan, Depok, Jawa Barat",
+            "period": "Mulai 21 September 2026, selama 2 bulan",
+            "detail": "Batch 69, lulus. Dilanjutkan magang di tempat yang sama."
+        },
+        {
+            "id": "sma",
+            "name": "SMA Negeri 3 Kota Solok",
+            "org": null,
+            "place": "Kota Solok",
+            "period": "2023 – 2026",
+            "detail": null
+        },
+        {
+            "id": "mts",
+            "name": "MTs Muhammadiyah Sumani",
+            "org": null,
+            "place": "Kabupaten Solok",
+            "period": null,
+            "detail": null
+        },
+        {
+            "id": "sd",
+            "name": "SD Negeri 07 KTK",
+            "org": null,
+            "place": "Kota Solok",
+            "period": null,
+            "detail": null
+        }
+    ],
+    "selfTaught": "Sebelum bootcamp, saya belajar pemrograman secara otodidak.",
+    "certificates": [
+        {
+            "title": "Sertifikat Kelulusan Bootcamp Fullstack Developer",
+            "issuer": "Dumbways Indonesia · Batch 69",
+            "thumb": "/images/sertifikat-600.webp",
+            "full": "/images/sertifikat-1380.webp",
+            "width": 1380,
+            "height": 980,
+            "alt": "Sertifikat kelulusan Dumbways untuk Alwahibi Wafi, Bootcamp Batch 69 kelas Fullstack Developer."
+        }
+    ],
+    "origin": {
+        "title": "Dari Solok, Sumatera Barat",
+        "text": "Saya berasal dari Solok dan bersekolah di sana sampai SMA. Setelah lulus, saya merantau ke Depok untuk belajar menjadi developer. Ini beberapa tempat ikonik di Sumatera Barat.",
+        "places": [
+            {
+                "id": "jam-gadang",
+                "name": "Jam Gadang",
+                "area": "Bukittinggi",
+                "author": "Undeka 11",
+                "license": "CC BY-SA 4.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Pesona_Jam_Gadang_Menjelang_Maghrib_Bukittinggi_2026.jpg"
+            },
+            {
+                "id": "istana-pagaruyung",
+                "name": "Istana Pagaruyung",
+                "area": "Tanah Datar",
+                "author": "Kementerian Pekerjaan Umum RI",
+                "license": "Domain publik",
+                "url": "https://commons.wikimedia.org/wiki/File:Istana_Pagaruyung_17.jpg"
+            },
+            {
+                "id": "danau-singkarak",
+                "name": "Danau Singkarak",
+                "area": "Dekat Solok dan Sumani",
+                "author": "Partofme00",
+                "license": "CC BY-SA 4.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Pemandangan_Danau_Singkarak_Propinsi_Sumatera_Barat.jpg"
+            },
+            {
+                "id": "ngarai-sianok",
+                "name": "Ngarai Sianok",
+                "area": "Bukittinggi",
+                "author": "Rahmatdenas",
+                "license": "CC BY 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Ngaraisianok.jpg"
+            },
+            {
+                "id": "masjid-agung-solok",
+                "name": "Masjid Agung Al-Muhsinin",
+                "area": "Kota Solok",
+                "author": "Indonesiagood",
+                "license": "CC BY 4.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Masjid_Agung_Al-Muhsinin_Kota_Solok-25.jpg"
+            }
+        ]
+    }
+}
