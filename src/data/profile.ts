@@ -1,5 +1,4 @@
 import data from './profile.json'
-import type { IconName } from '../components/Icon'
 
 //bentuk data di profile.json, dipakai komponen supaya nama field tidak salah ketik
 export type Contact = {
@@ -13,12 +12,6 @@ export type Layer = {
     name: string
     text: string
     detail: string | null
-}
-
-export type FlowStep = {
-    icon: IconName
-    title: string
-    text: string
 }
 
 //screenshot proyek. w & h = ukuran file besar (-lg), dipakai untuk rasio kartu
@@ -45,7 +38,6 @@ export type Project = {
     live: boolean
     layers: Layer[]
     images: Shot[]
-    flow: FlowStep[]
 }
 
 export type Profile = {
@@ -61,7 +53,15 @@ export type Profile = {
         openTo: string
         openToShort: string
         languages: { name: string; level: string }[]
-        photo: { small: string; large: string; width: number; height: number; alt: string }
+        photo: {
+            small: string
+            large: string
+            width: number
+            height: number
+            alt: string
+            //foto yang latarnya sudah dihapus, dipakai di pembuka
+            cutout: { small: string; large: string; width: number; height: number; alt: string }
+        }
     }
     seo: { title: string; description: string }
     contacts: Contact[]

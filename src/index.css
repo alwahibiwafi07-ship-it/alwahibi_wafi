@@ -3,7 +3,10 @@
 @theme {
     --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
     --font-mono: 'JetBrains Mono Variable', ui-monospace, SFMono-Regular, Menlo, monospace;
-    --font-display: 'Instrument Serif', ui-serif, Georgia, serif;
+    /* huruf judul: tebal, ramping, tegas */
+    --font-display: 'Anton', Impact, 'Arial Narrow', sans-serif;
+    /* huruf tulisan tangan untuk sapaan "Halo, saya" */
+    --font-script: 'Dancing Script Variable', 'Segoe Script', cursive;
 }
 
 /* warna diambil dari variabel di bawah, jadi cukup ganti nilainya di satu tempat */
@@ -17,6 +20,7 @@
     --color-muted: var(--muted);
     --color-faint: var(--faint);
     --color-accent: var(--accent);
+    --color-accent-strong: var(--accent-strong);
     --color-accent-hover: var(--accent-hover);
     --color-accent-fg: var(--accent-fg);
     --color-accent-soft: var(--accent-soft);
@@ -26,28 +30,29 @@
 }
 
 /*
- * tema diambil dari foto profil: latar arang gelap, kemeja hitam,
- * dan cahaya lampu kuning-jingga di sisi kiri foto
+ * tema biru dongker: latar biru sangat gelap, aksen biru terang.
+ * accent = teks & ikon biru (cukup terang untuk dibaca di latar gelap)
+ * accent-strong = isi tombol (tulisan putih di atasnya tetap terbaca)
  */
 :root {
-    --bg: #0d0c0d;
-    --surface: #141214;
-    --surface-2: #1c191b;
-    --line: rgb(255 232 205 / 0.09);
-    --line-strong: rgb(255 232 205 / 0.17);
-    --fg: #f3eee8;
-    --muted: #a69e97;
-    --faint: #8b837c;
-    --accent: #f0a456;
-    --accent-hover: #ffc27e;
-    --accent-fg: #1a1008;
-    --accent-soft: rgb(240 164 86 / 0.12);
-    --accent-ink: #ffc98f;
+    --bg: #060d1b;
+    --surface: #0b1628;
+    --surface-2: #102039;
+    --line: rgb(148 163 184 / 0.13);
+    --line-strong: rgb(148 163 184 / 0.24);
+    --fg: #eef3fa;
+    --muted: #9eabc0;
+    --faint: #7f8ca3;
+    --accent: #4f8cff;
+    --accent-strong: #2563eb;
+    --accent-hover: #1d4ed8;
+    --accent-fg: #ffffff;
+    --accent-soft: rgb(79 140 255 / 0.12);
+    --accent-ink: #9cc0ff;
     --ok-soft: rgb(74 222 128 / 0.12);
     --ok-ink: #86efac;
-    /* warna cahaya lampu, ditulis r g b supaya bisa diberi transparansi */
-    --lamp: 240 164 86;
-    --lamp-hot: 255 214 160;
+    /* warna cahaya biru, ditulis r g b supaya bisa diberi transparansi */
+    --glow: 37 99 235;
     color-scheme: dark;
 }
 
@@ -68,7 +73,7 @@
     }
 
     ::selection {
-        background: rgb(var(--lamp) / 0.3);
+        background: rgb(var(--glow) / 0.45);
         color: #fff;
     }
 
@@ -106,47 +111,23 @@
     }
 }
 
-/* huruf judul: serif ramping seperti judul film */
+/* huruf judul: kapital, tebal, sedikit renggang supaya tidak sesak */
 @utility font-display {
     font-family: var(--font-display);
     font-weight: 400;
-    letter-spacing: -0.01em;
+    letter-spacing: 0.01em;
+    text-transform: uppercase;
 }
 
-/* teks berwarna emas cair, warnanya bergeser pelan */
-@utility molten {
-    background-image: linear-gradient(
-        100deg,
-        #ffe6c2 0%,
-        #f6b066 22%,
-        #d9772f 45%,
-        #ffd8a1 62%,
-        #f0a456 80%,
-        #c8682a 100%
-    );
-    background-size: 220% 100%;
-    background-position: 0% 50%;
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
+@utility font-script {
+    font-family: var(--font-script);
+    font-weight: 600;
 }
 
-/* garis tipis yang memudar di kedua ujung */
-@utility hairline {
-    height: 1px;
-    background: linear-gradient(90deg, transparent, var(--line-strong) 20%, var(--line-strong) 80%, transparent);
-}
-
-/* angka besar bergaris luar */
-@utility outline-num {
-    color: transparent;
-    -webkit-text-stroke: 1px rgb(var(--lamp) / 0.45);
-}
-
-/* sorot lampu dari atas, dipakai di pembuka & tiap bagian */
+/* cahaya biru lembut di belakang judul bagian */
 @utility spotlight {
-    background: radial-gradient(ellipse 45% 50% at 50% 35%, rgb(var(--lamp) / 0.13), transparent 70%);
-    mask-image: linear-gradient(to bottom, transparent, #000 35%, #000 60%, transparent);
+    background: radial-gradient(ellipse 50% 55% at 50% 30%, rgb(var(--glow) / 0.1), transparent 70%);
+    mask-image: linear-gradient(to bottom, transparent, #000 30%, #000 60%, transparent);
 }
 
 /* tautan "langsung ke konten" untuk pengguna keyboard */
@@ -157,7 +138,7 @@
     z-index: 100;
     padding: 0.6rem 1rem;
     border-radius: 0.6rem;
-    background: var(--accent);
+    background: var(--accent-strong);
     color: var(--accent-fg);
     font-weight: 600;
     transition: top 0.15s;
@@ -166,64 +147,34 @@
     top: 1rem;
 }
 
-/* butiran film tipis di seluruh layar */
-.grain {
-    position: fixed;
-    inset: 0;
-    z-index: 70;
-    pointer-events: none;
-    opacity: 0.07;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+/* ---------- pembuka ---------- */
+
+/* tulisan raksasa di belakang foto */
+.backword {
+    font-family: var(--font-display);
+    text-transform: uppercase;
+    line-height: 0.92;
+    letter-spacing: 0.005em;
+    color: #1e4fd8;
+    background: linear-gradient(to bottom, #3a74ff 0%, #1d4ed8 55%, #173fae 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
 }
 
-/* ---------- panggung pembuka ---------- */
-
-/* foto memudar ke gelap di bagian tepi, seperti tokoh muncul dari kegelapan */
-.portrait {
+/* foto tanpa latar: bagian bawah memudar ke latar, diberi cahaya tipis di tepi */
+.cutout {
     mask-image:
-        linear-gradient(to right, transparent, #000 26%, #000 74%, transparent),
-        linear-gradient(to bottom, transparent, #000 18%, #000 62%, transparent);
+        linear-gradient(to right, transparent, #000 9%, #000 91%, transparent),
+        linear-gradient(to bottom, #000 70%, transparent 97%);
     mask-composite: intersect;
-    filter: contrast(1.06) brightness(0.94);
-}
-
-/* berkas cahaya kerucut dari atas */
-.beam {
-    background: conic-gradient(
-        from 180deg at 50% 0%,
-        transparent 158deg,
-        rgb(var(--lamp) / 0.1) 170deg,
-        rgb(var(--lamp-hot) / 0.2) 180deg,
-        rgb(var(--lamp) / 0.1) 190deg,
-        transparent 202deg
-    );
-    mask-image: linear-gradient(to bottom, #000 10%, transparent 90%);
-}
-
-/* kabut hangat */
-.fog {
-    background: radial-gradient(closest-side, rgb(var(--lamp) / 0.16), transparent);
-}
-
-/* cincin orbit di belakang foto, berputar pada titik tengah svg */
-.ring {
-    transform-box: view-box;
-    transform-origin: 50% 50%;
-}
-
-/* bara kecil yang melayang */
-.ember {
-    position: absolute;
-    border-radius: 9999px;
-    background: rgb(var(--lamp-hot));
-    box-shadow: 0 0 8px 2px rgb(var(--lamp) / 0.6);
-    opacity: 0;
+    filter: drop-shadow(0 0 28px rgb(var(--glow) / 0.28));
 }
 
 /* ---------- galeri geser ---------- */
 
 .strip {
-    --strip-h: clamp(13rem, 58vw, 27rem);
+    --strip-h: clamp(9.5rem, 38vw, 15rem);
     padding-inline: max(var(--pad), calc((100% - 76rem) / 2 + var(--pad)));
     scroll-padding-inline: max(var(--pad), calc((100% - 76rem) / 2 + var(--pad)));
     scrollbar-width: none;
@@ -232,66 +183,18 @@
     display: none;
 }
 
-/* kartu judul di awal galeri: tulisan berdiri */
-.vertical {
-    writing-mode: vertical-rl;
-}
-
 /* ---------- animasi (hanya kalau pengguna tidak minta kurangi gerakan) ---------- */
 
 @media (prefers-reduced-motion: no-preference) {
-    /* layar dibuka seperti film: bilah hitam atas & bawah menyingkir */
-    .letterbox::before,
-    .letterbox::after {
-        content: '';
-        position: fixed;
-        inset-inline: 0;
-        z-index: 80;
-        height: 50vh;
-        background: #000;
-        pointer-events: none;
-        animation: open-bar 1.5s cubic-bezier(0.7, 0, 0.2, 1) 0.15s both;
-    }
-    .letterbox::before {
-        top: 0;
-        transform-origin: top;
-    }
-    .letterbox::after {
-        bottom: 0;
-        transform-origin: bottom;
-    }
-
     .rise {
-        animation: rise 1s cubic-bezier(0.2, 0.7, 0.2, 1) both;
-        animation-delay: calc(var(--d, 0ms) + 700ms);
+        animation: rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+        animation-delay: var(--d, 0ms);
     }
 
-    .molten {
-        animation: molten 10s ease-in-out infinite alternate;
-    }
-
-    .spin {
-        animation: spin var(--t, 40s) linear infinite;
-    }
-    .spin-rev {
-        animation: spin var(--t, 60s) linear infinite reverse;
-    }
-
-    .fog {
-        animation: drift var(--t, 22s) ease-in-out infinite alternate;
-    }
-
-    .beam {
-        animation: flicker 7s ease-in-out infinite;
-    }
-
-    .ember {
-        animation: ember var(--t, 9s) linear infinite;
-        animation-delay: var(--d, 0s);
-    }
-
-    .glow-pulse {
-        animation: glow-pulse 4s ease-in-out infinite;
+    /* tulisan besar masuk pelan dari bawah */
+    .rise-slow {
+        animation: rise-slow 1.2s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+        animation-delay: var(--d, 0ms);
     }
 
     /* muncul saat discroll, browser lama tetap menampilkan isi tanpa animasi */
@@ -299,7 +202,7 @@
         .reveal {
             animation: emerge linear both;
             animation-timeline: view();
-            animation-range: entry 0% entry 35%;
+            animation-range: entry 0% entry 30%;
         }
     }
 }
@@ -308,25 +211,12 @@
     html {
         scroll-behavior: auto;
     }
-    .ember {
-        display: none;
-    }
-}
-
-@keyframes open-bar {
-    0%,
-    25% {
-        transform: scaleY(1);
-    }
-    to {
-        transform: scaleY(0);
-    }
 }
 
 @keyframes rise {
     from {
         opacity: 0;
-        transform: translateY(26px);
+        transform: translateY(18px);
     }
     to {
         opacity: 1;
@@ -334,76 +224,25 @@
     }
 }
 
-/* keluar dari gelap: redup & sedikit turun, lalu terang */
+@keyframes rise-slow {
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
 @keyframes emerge {
     from {
         opacity: 0;
-        transform: translateY(34px);
+        transform: translateY(24px);
     }
     to {
         opacity: 1;
         transform: none;
-    }
-}
-
-@keyframes molten {
-    to {
-        background-position: 100% 50%;
-    }
-}
-
-@keyframes spin {
-    to {
-        transform: rotate(1turn);
-    }
-}
-
-@keyframes drift {
-    from {
-        transform: translate3d(-6%, 0, 0) scale(1);
-    }
-    to {
-        transform: translate3d(6%, -4%, 0) scale(1.12);
-    }
-}
-
-@keyframes flicker {
-    0%,
-    100% {
-        opacity: 1;
-    }
-    45% {
-        opacity: 0.75;
-    }
-    55% {
-        opacity: 0.9;
-    }
-}
-
-@keyframes ember {
-    0% {
-        opacity: 0;
-        transform: translate3d(0, 0, 0);
-    }
-    15% {
-        opacity: 0.9;
-    }
-    80% {
-        opacity: 0.5;
-    }
-    100% {
-        opacity: 0;
-        transform: translate3d(var(--x, 20px), -46vh, 0);
-    }
-}
-
-@keyframes glow-pulse {
-    0%,
-    100% {
-        opacity: 0.55;
-    }
-    50% {
-        opacity: 1;
     }
 }
 
@@ -420,7 +259,7 @@ details[open] .chev {
 
 /* latar gelap di belakang gambar yang diperbesar */
 dialog::backdrop {
-    background: rgb(5 4 4 / 0.9);
+    background: rgb(3 7 15 / 0.9);
     backdrop-filter: blur(6px);
 }
 
@@ -435,23 +274,22 @@ dialog::backdrop {
         --fg: #000;
         --muted: #333;
         --faint: #555;
-        --accent: #92400e;
+        --accent: #1d4ed8;
+        --accent-strong: #1d4ed8;
         --accent-soft: #fff;
-        --accent-ink: #92400e;
+        --accent-ink: #1d4ed8;
         --ok-soft: #fff;
         --ok-ink: #166534;
         color-scheme: light;
     }
-    .grain,
-    .letterbox::before,
-    .letterbox::after {
-        display: none;
+    .backword {
+        -webkit-text-fill-color: #dbe4f5;
     }
-    .molten {
-        color: #92400e;
-        background: none;
+    .cutout {
+        filter: none;
     }
     .rise,
+    .rise-slow,
     .reveal {
         animation: none !important;
     }

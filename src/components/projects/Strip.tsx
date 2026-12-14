@@ -11,7 +11,7 @@ type Props = {
 }
 
 const panah =
-    'grid size-10 place-items-center rounded-full border border-line-strong text-fg transition duration-300 hover:border-accent/60 hover:text-accent disabled:pointer-events-none disabled:opacity-30'
+    'grid size-9 place-items-center rounded-lg border border-line-strong text-fg transition duration-200 hover:border-accent hover:bg-surface disabled:pointer-events-none disabled:opacity-30'
 
 //deretan kartu yang digeser ke samping (seperti rol film),
 //lengkap dengan tombol panah dan garis posisi di bawahnya
@@ -81,16 +81,16 @@ export function Strip({ label, ariaLabel, children }: Props) {
                 ref={rol}
                 tabIndex={0}
                 aria-label={ariaLabel}
-                className="strip mt-6 flex snap-x snap-mandatory gap-4 overflow-x-auto overscroll-x-contain pt-1 pb-3 sm:gap-6"
+                className="strip mt-5 flex snap-x snap-mandatory gap-3 overflow-x-auto overscroll-x-contain pt-1 pb-2 sm:gap-4"
             >
                 {children}
             </ul>
 
-            <div className="wrap mt-5">
+            <div className="wrap mt-4">
                 <div aria-hidden="true" className="relative h-px overflow-hidden bg-line">
                     <span
                         ref={jempol}
-                        className="absolute inset-y-0 left-0 w-1/4 bg-linear-to-r from-accent/40 via-accent to-accent/40 transition-transform duration-150"
+                        className="absolute inset-y-0 left-0 w-1/4 bg-accent transition-transform duration-150"
                     />
                 </div>
             </div>

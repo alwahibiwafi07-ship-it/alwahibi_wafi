@@ -19,14 +19,14 @@ export function About() {
             <div className="grid gap-14 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
                 {/* kutipan besar seperti teks film */}
                 <figure className="reveal relative">
-                    <span aria-hidden="true" className="font-display molten absolute -top-10 -left-2 text-[9rem] leading-none">
+                    <span aria-hidden="true" className="font-display absolute -top-6 -left-1 text-[7rem] leading-none text-accent-strong">
                         “
                     </span>
-                    <blockquote className="font-display relative pt-12 text-3xl leading-snug text-fg sm:text-[2.6rem] sm:leading-[1.2]">
+                    <blockquote className="relative pt-14 text-2xl leading-snug font-semibold tracking-tight text-fg sm:text-[2rem] sm:leading-[1.3]">
                         {origin.text}
                     </blockquote>
                     <figcaption className={`${kecil} mt-8 flex items-center gap-3`}>
-                        <span aria-hidden="true" className="h-px w-10 bg-accent" />
+                        <span aria-hidden="true" className="h-0.5 w-10 bg-accent" />
                         {origin.title}
                     </figcaption>
                 </figure>

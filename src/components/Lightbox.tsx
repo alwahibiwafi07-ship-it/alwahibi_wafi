@@ -63,7 +63,7 @@ export function Lightbox({ open, onClose, src, alt, width, height, caption, onPr
                     alt={alt}
                     width={width}
                     height={height}
-                    className="max-h-[72vh] w-auto rounded-xl object-contain shadow-[0_0_80px_-20px_rgb(var(--lamp)/0.45)]"
+                    className="max-h-[72vh] w-auto rounded-xl object-contain shadow-[0_20px_80px_-20px_rgb(0_0_0/0.8)]"
                 />
                 {caption && (
                     <figcaption className="mt-4 text-center font-mono text-xs tracking-[0.2em] text-muted uppercase">

@@ -12,9 +12,18 @@ webp() {
     ffmpeg -hide_banner -loglevel error -y -i "$1" -vf "scale=$2:-2:flags=lanczos" -c:v libwebp -quality 82 -compression_level 6 "$3"
 }
 
+#versi transparan (latar transparan) untuk foto tanpa latar di pembuka
+webp_alpha() {
+    ffmpeg -hide_banner -loglevel error -y -i "$1" -vf "scale=$2:-2:flags=lanczos" -c:v libwebp -pix_fmt yuva420p -quality 85 -compression_level 6 "$3"
+}
+
 #foto profil, dua ukuran untuk srcset
 webp assets/foto-profil.jpg 480 "$out/foto-profil-480.webp"
 webp assets/foto-profil.jpg 880 "$out/foto-profil-880.webp"
+
+#foto profil yang latarnya sudah dihapus (dibuat di komputer sendiri dengan rembg)
+webp_alpha assets/foto-potong.png 520 "$out/foto-potong-520.webp"
+webp_alpha assets/foto-potong.png 1000 "$out/foto-potong-1000.webp"
 
 #screenshot proyek: layar lebar (laptop) & layar tegak (hp) beda ukuran
 #tiap gambar dapat versi kecil (-sm) dan besar (-lg)

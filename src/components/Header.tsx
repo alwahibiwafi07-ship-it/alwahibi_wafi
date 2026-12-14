@@ -44,7 +44,7 @@ export function Header() {
             <div className="wrap flex h-16 items-center justify-between gap-4">
                 <a href="#beranda" className="flex items-center gap-3">
                     <Logo />
-                    <span className="font-display text-xl">{profile.identity.name}</span>
+                    <span className="font-display text-xl tracking-[0.04em]">{profile.identity.name}</span>
                 </a>
 
                 <nav aria-label="Navigasi utama" className="hidden md:block">
@@ -62,7 +62,7 @@ export function Header() {
                                     {active === l.id && (
                                         <span
                                             aria-hidden="true"
-                                            className="absolute bottom-0 left-1/2 size-1 -translate-x-1/2 rounded-full bg-accent shadow-[0_0_8px_2px_rgb(var(--lamp)/0.7)]"
+                                            className="absolute inset-x-3.5 -bottom-0.5 h-0.5 rounded-full bg-accent"
                                         />
                                     )}
                                 </a>
@@ -80,7 +80,7 @@ export function Header() {
                         onClick={() => setOpen(!open)}
                         aria-expanded={open}
                         aria-controls="menu-hp"
-                        className="grid size-10 place-items-center rounded-full border border-line-strong text-fg md:hidden"
+                        className="grid size-10 place-items-center rounded-lg border border-line-strong text-fg md:hidden"
                     >
                         <Icon name={open ? 'close' : 'menu'} />
                         <span className="sr-only">{open ? 'Tutup menu' : 'Buka menu'}</span>
@@ -96,7 +96,7 @@ export function Header() {
                                 <a
                                     href={`#${l.id}`}
                                     onClick={() => setOpen(false)}
-                                    className="font-display block rounded-xl px-3 py-2.5 text-3xl hover:text-accent"
+                                    className="font-display block rounded-lg px-3 py-2.5 text-3xl tracking-[0.03em] hover:text-accent"
                                 >
                                     {l.label}
                                 </a>

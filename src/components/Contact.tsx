@@ -39,21 +39,21 @@ export function Contact() {
 
     return (
         <section id="kontak" aria-labelledby="kontak-judul" className="relative isolate scroll-mt-16 overflow-hidden pt-24 pb-20 sm:pt-36 sm:pb-28">
-            {/* panggung penutup: sorot lampu besar dari atas */}
-            <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
-                <div className="beam absolute -top-20 left-1/2 h-[60rem] w-[80rem] -translate-x-1/2" />
-                <div className="fog glow-pulse absolute top-[8%] left-1/2 h-[30rem] w-[50rem] -translate-x-1/2" />
-            </div>
+            {/* cahaya biru lembut di belakang judul */}
+            <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_50%_40%_at_50%_22%,rgb(var(--glow)/0.2),transparent_70%)]"
+            />
 
             <div className="wrap">
                 <div className="reveal mx-auto max-w-3xl text-center">
-                    <p className="flex items-center justify-center gap-4 font-mono text-xs tracking-[0.24em] text-faint uppercase">
+                    <p className="flex items-center justify-center gap-3 font-mono text-xs font-medium tracking-[0.22em] text-faint uppercase">
                         <span className="text-accent">05</span>
-                        <span aria-hidden="true" className="h-px w-12 bg-linear-to-r from-accent/70 to-transparent" />
+                        <span aria-hidden="true" className="h-px w-10 bg-accent/60" />
                         Kontak
                     </p>
-                    <h2 id="kontak-judul" className="font-display mt-6 text-6xl leading-[0.92] sm:text-8xl">
-                        Mari <em className="molten pr-2">bekerja sama.</em>
+                    <h2 id="kontak-judul" className="font-display mt-5 text-6xl leading-[0.92] sm:text-8xl">
+                        Mari <span className="text-accent">bekerja sama.</span>
                     </h2>
                     <p className="mx-auto mt-7 max-w-xl text-lg leading-8 text-muted">
                         {identity.openTo} Cara tercepat menghubungi saya adalah lewat email.
@@ -68,7 +68,7 @@ export function Contact() {
                 </div>
 
                 {/* satu baris per kontak, supaya alamat panjang tetap terbaca utuh */}
-                <ul className="reveal mx-auto mt-20 max-w-4xl border-t border-line">
+                <ul className="reveal mx-auto mt-16 max-w-4xl border-t border-line">
                     {contacts.map((c) => {
                         const luar = c.id !== 'email'
                         return (
@@ -77,14 +77,14 @@ export function Contact() {
                                     href={c.href}
                                     target={luar ? '_blank' : undefined}
                                     rel={luar ? 'noopener noreferrer' : undefined}
-                                    className="group flex items-center gap-4 py-5 transition-colors sm:gap-6 sm:px-2"
+                                    className="group flex items-center gap-4 py-4 transition-colors hover:bg-surface/60 sm:gap-6 sm:px-3"
                                 >
-                                    <span className="grid size-11 shrink-0 place-items-center rounded-full border border-line-strong text-muted transition duration-300 group-hover:border-accent/60 group-hover:text-accent">
+                                    <span className="grid size-11 shrink-0 place-items-center rounded-full border border-line-strong text-muted transition duration-300 group-hover:border-accent group-hover:text-fg">
                                         <Icon name={ikonKontak[c.id]} className="size-[18px]" />
                                     </span>
                                     <span className="flex min-w-0 flex-col sm:flex-row sm:items-baseline sm:gap-6">
                                         <span className={`${kecil} sm:w-28`}>{c.label}</span>
-                                        <span className="font-display text-2xl wrap-anywhere transition-colors duration-300 group-hover:text-accent-ink sm:text-3xl">
+                                        <span className="text-lg font-semibold wrap-anywhere transition-colors duration-300 group-hover:text-accent-ink sm:text-xl">
                                             {c.text}
                                         </span>
                                     </span>

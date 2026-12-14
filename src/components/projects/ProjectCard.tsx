@@ -1,8 +1,8 @@
 import type { ReactNode } from 'react'
 import type { Project } from '../../data/profile'
 import { Icon } from '../Icon'
+import { SkillLogo } from '../SkillLogo'
 import { btn, dua, kecil, splitCode, tag } from '../ui'
-import { BotFlow } from './BotFlow'
 import { Shots } from './Shots'
 
 type Props = {
@@ -20,7 +20,7 @@ function WithCode({ text }: { text: string }) {
 
 function Point({ nomor, label, children }: { nomor: string; label: string; children: ReactNode }) {
     return (
-        <div className="border-t border-line-strong pt-5">
+        <div className="border-t-2 border-line-strong pt-5">
             <dt className={`${kecil} flex items-center gap-3`}>
                 <span className="text-accent">{nomor}</span>
                 {label}
@@ -34,14 +34,14 @@ function Point({ nomor, label, children }: { nomor: string; label: string; child
 function Status({ live }: { live: boolean }) {
     if (live) {
         return (
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-ok-soft px-2.5 py-0.5 font-sans text-xs font-semibold tracking-normal text-ok-ink normal-case">
+            <span className="inline-flex items-center gap-1.5 rounded-md bg-ok-soft px-2.5 py-0.5 font-sans text-xs font-semibold tracking-normal text-ok-ink normal-case">
                 <span aria-hidden="true" className="size-1.5 rounded-full bg-current" />
                 Online
             </span>
         )
     }
     return (
-        <span className="inline-flex items-center rounded-full border border-line-strong px-2.5 py-0.5 font-sans text-xs font-semibold tracking-normal text-muted normal-case">
+        <span className="inline-flex items-center rounded-md border border-line-strong px-2.5 py-0.5 font-sans text-xs font-semibold tracking-normal text-muted normal-case">
             Belum online
         </span>
     )
@@ -53,11 +53,11 @@ export function ProjectCard({ project: p, index }: Props) {
     return (
         <article aria-labelledby={`${p.id}-judul`}>
             <div className="wrap reveal">
-                <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:gap-10">
-                    <p aria-hidden="true" className="outline-num font-display text-[6.5rem] leading-[0.78] sm:text-[10rem]">
+                <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:gap-8">
+                    <p aria-hidden="true" className="font-display text-[5.5rem] leading-[0.8] text-accent-strong sm:text-[8.5rem]">
                         {nomor}
                     </p>
-                    <div className="pb-1">
+                    <div className="sm:pb-1">
                         <p className="flex flex-wrap items-center gap-x-3 gap-y-2 font-mono text-xs tracking-[0.16em] text-faint uppercase">
                             <span>{p.period}</span>
                             {p.context && (
@@ -70,20 +70,20 @@ export function ProjectCard({ project: p, index }: Props) {
                             )}
                             <Status live={p.live} />
                         </p>
-                        <h3 id={`${p.id}-judul`} className="font-display mt-4 text-5xl leading-none sm:text-6xl">
+                        <h3 id={`${p.id}-judul`} className="font-display mt-3 text-4xl leading-none sm:text-5xl">
                             {p.title}
                         </h3>
-                        <p className="mt-3 text-lg text-muted">{p.description}.</p>
+                        <p className="mt-2.5 text-lg text-muted">{p.description}.</p>
                     </div>
                 </div>
             </div>
 
-            <div className="reveal mt-10 sm:mt-14">
-                {p.images.length > 0 ? <Shots project={p} nomor={nomor} /> : <BotFlow title={p.title} steps={p.flow} />}
+            <div className="reveal mt-10">
+                <Shots project={p} />
             </div>
 
             <div className="wrap">
-                <dl className="reveal mt-14 grid gap-10 lg:grid-cols-[1fr_1.35fr_1fr] lg:gap-12">
+                <dl className="reveal mt-12 grid gap-8 lg:grid-cols-[1fr_1.35fr_1fr] lg:gap-10">
                     <Point nomor="01" label="Masalah">
                         {p.problem}
                     </Point>
@@ -93,7 +93,7 @@ export function ProjectCard({ project: p, index }: Props) {
                             <ul className="mt-4 space-y-2.5">
                                 {p.solutionPoints.map((s) => (
                                     <li key={s} className="flex gap-3 text-[15px] leading-6 text-muted">
-                                        <span aria-hidden="true" className="mt-2.5 size-1 shrink-0 rounded-full bg-accent" />
+                                        <span aria-hidden="true" className="mt-2.5 size-1.5 shrink-0 rounded-sm bg-accent" />
                                         <span>
                                             <WithCode text={s} />
                                         </span>
@@ -107,12 +107,13 @@ export function ProjectCard({ project: p, index }: Props) {
                     </Point>
                 </dl>
 
-                <div className="reveal mt-12 flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
+                <div className="reveal mt-10 flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
                     <div>
                         <p className={kecil}>Tech stack</p>
-                        <ul className="mt-4 flex max-w-3xl flex-wrap gap-2">
+                        <ul className="mt-3 flex max-w-3xl flex-wrap gap-2">
                             {p.tech.map((t) => (
-                                <li key={t} className={tag}>
+                                <li key={t} className={`${tag} flex items-center gap-2 pl-2`}>
+                                    <SkillLogo name={t} />
                                     {t}
                                 </li>
                             ))}
@@ -139,7 +140,7 @@ export function ProjectCard({ project: p, index }: Props) {
                     )}
                 </div>
 
-                <details className="mt-10 rounded-2xl border border-line bg-surface/60">
+                <details className="mt-8 rounded-xl border border-line bg-surface/60">
                     <summary className="flex cursor-pointer items-center gap-3 px-5 py-4 text-sm font-semibold text-muted transition-colors hover:text-fg sm:px-6">
                         <Icon name="layers" className="size-4 text-accent" />
                         Lihat lapisan stack

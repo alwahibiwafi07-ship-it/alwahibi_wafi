@@ -11,7 +11,7 @@ function Certificate() {
     if (!c) return null
 
     return (
-        <div className="reveal rounded-2xl border border-line bg-surface p-5 sm:p-6">
+        <div className="reveal rounded-xl border border-line bg-surface p-5 sm:p-6">
             <p className={kecil}>Sertifikat</p>
             <button
                 type="button"
@@ -25,7 +25,7 @@ function Certificate() {
                     alt={c.alt}
                     loading="lazy"
                     decoding="async"
-                    className="w-full rounded-lg border border-line object-cover transition duration-500 group-hover:scale-[1.02] sm:w-48"
+                    className="w-full rounded-md border border-line object-cover transition-colors duration-300 group-hover:border-accent sm:w-48"
                 />
                 <span>
                     <span className="block font-semibold">{c.title}</span>
@@ -59,18 +59,18 @@ export function Journey() {
                     {experience.map((e) => (
                         <article
                             key={e.id}
-                            className="reveal relative overflow-hidden rounded-2xl border border-line bg-surface p-6 sm:p-8"
+                            className="reveal relative overflow-hidden rounded-xl border border-line bg-surface p-6 sm:p-8"
                         >
                             <div
                                 aria-hidden="true"
-                                className="absolute -top-24 -right-24 size-64 rounded-full bg-[radial-gradient(closest-side,rgb(var(--lamp)/0.22),transparent)]"
+                                className="absolute inset-x-0 top-0 h-1 bg-accent-strong"
                             />
                             <p className={`${kecil} relative flex items-center gap-3`}>
                                 <Icon name="briefcase" className="size-4 text-accent" />
                                 Pengalaman kerja
                             </p>
                             <p className="relative mt-6 font-mono text-sm text-accent-ink">{e.period}</p>
-                            <h3 className="font-display relative mt-2 text-4xl leading-tight sm:text-5xl">{e.role}</h3>
+                            <h3 className="font-display relative mt-2 text-3xl leading-tight sm:text-4xl">{e.role}</h3>
                             <p className="relative mt-2 text-muted">
                                 {e.org} · {e.place}
                             </p>
@@ -100,19 +100,19 @@ export function Journey() {
                                     {i < education.length - 1 && (
                                         <span
                                             aria-hidden="true"
-                                            className="absolute top-4 bottom-0 left-[5px] w-px bg-linear-to-b from-accent/50 to-line"
+                                            className="absolute top-4 bottom-0 left-[5px] w-px bg-line-strong"
                                         />
                                     )}
                                     <span
                                         aria-hidden="true"
                                         className={`absolute top-1.5 left-0 size-[11px] rounded-full ${
                                             terbaru
-                                                ? 'bg-accent shadow-[0_0_14px_3px_rgb(var(--lamp)/0.6)]'
+                                                ? 'bg-accent ring-4 ring-accent/20'
                                                 : 'border border-line-strong bg-bg'
                                         }`}
                                     />
                                     {ed.period && <p className="font-mono text-sm text-faint">{ed.period}</p>}
-                                    <h4 className={`font-display text-3xl leading-tight ${ed.period ? 'mt-1.5' : ''}`}>
+                                    <h4 className={`font-display text-2xl leading-tight sm:text-[1.7rem] ${ed.period ? 'mt-1.5' : ''}`}>
                                         {ed.name}
                                     </h4>
                                     <p className="mt-1 text-muted">{[ed.org, ed.place].filter(Boolean).join(' · ')}</p>

@@ -10,9 +10,7 @@ import { Skills } from './components/Skills'
 //satu halaman, urutannya: pembuka, proyek, keahlian, pengalaman, tentang, kontak
 export default function App() {
     return (
-        //letterbox = bilah hitam pembuka seperti film, grain = butiran film tipis
-        <div className="letterbox">
-            <div aria-hidden="true" className="grain" />
+        <>
             <a href="#konten" className="skip-link">
                 Langsung ke konten
             </a>
@@ -26,6 +24,6 @@ export default function App() {
                 <Contact />
             </main>
             <Footer />
-        </div>
+        </>
     )
 }

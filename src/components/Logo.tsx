@@ -1,12 +1,22 @@
-//monogram "AW", bentuknya sama dengan public/favicon.svg
-export function Logo({ className = 'size-8' }: { className?: string }) {
+import { useId } from 'react'
+
+//setengah atap rumah gadang: satu gonjong (tanduk atap) melengkung tajam ke atas,
+//di bawahnya badan rumah yang melebar ke atas. bentuknya sama dengan public/favicon.svg
+export function Logo({ className = 'size-9' }: { className?: string }) {
+    //id gradasi harus unik kalau logo dipakai lebih dari sekali di halaman
+    const id = useId()
+
     return (
-        <svg viewBox="0 0 32 32" aria-hidden="true" className={className}>
-            <rect width="32" height="32" rx="8" fill="#141214" stroke="#3a2c20" />
-            <g fill="none" stroke="#f0a456" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M5.5 23 10 9l4.5 14M7.4 18h5.2" />
-                <path d="m16.5 9 2.5 14 2.75-8.5L24.5 23 27 9" />
-            </g>
+        <svg viewBox="0 0 64 64" aria-hidden="true" className={className}>
+            <defs>
+                <linearGradient id={id} x1="0" y1="1" x2="1" y2="0">
+                    <stop offset="0" stopColor="#1d4ed8" />
+                    <stop offset="1" stopColor="#60a5fa" />
+                </linearGradient>
+            </defs>
+            <rect x="0.5" y="0.5" width="63" height="63" rx="14" fill="#0b1628" stroke="#22324d" />
+            <path d="M9 29C31 29 47 22 56 5C51 26 34 39 9 39Z" fill={`url(#${id})`} />
+            <path d="M12 43H44L41 57H12Z" fill="#e2e8f0" />
         </svg>
     )
 }

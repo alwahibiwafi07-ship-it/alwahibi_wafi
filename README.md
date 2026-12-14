@@ -1,8 +1,8 @@
 # Portofolio Alwahibi Wafi
 
 Website portofolio pribadi: profil, proyek unggulan, keahlian, pengalaman, dan kontak.
-Satu halaman bertema gelap sinematik (warna diambil dari foto profil: latar arang dan
-cahaya lampu keemasan), rapi di HP, dan bisa dicetak.
+Satu halaman bertema biru dongker dengan huruf judul tebal (Anton), rapi di HP, dan bisa dicetak.
+Pembukanya memakai foto tanpa latar di depan tulisan besar "FULLSTACK DEVELOPER".
 
 Dibangun dengan **React 19, TypeScript, Vite, dan Tailwind CSS 4**.
 
@@ -53,10 +53,16 @@ Ubah di sana, komponen akan ikut berubah.
 | Gambar | taruh file asli di `assets/`, lalu `npm run gambar` |
 | Screenshot proyek | file `.jpg` di `assets/proyek/`, lalu daftarkan di `images` proyeknya di profile.json (isi `w` & `h` sesuai ukuran file `-lg.webp`) |
 | Gambar pratinjau link | `scripts/og.html` (cara membuat ulang ada di dalam file) |
+| Logo | `src/components/Logo.tsx` dan `public/favicon.svg` (bentuknya harus sama) |
+| Logo teknologi di Keahlian | `src/data/logoMerek.ts` (dari simple-icons, lisensi CC0) |
 
 `npm run gambar` memakai **ffmpeg** untuk mengubah gambar di `assets/` menjadi WebP kecil
 di `public/images/`. Screenshot proyek dibuat dua ukuran (`-sm` dan `-lg`); layar laptop
 maksimal 1440 px, layar HP maksimal 560 px.
+
+Foto tanpa latar (`assets/foto-potong.png`) dibuat di komputer sendiri dengan
+[rembg](https://github.com/danielgatis/rembg) model `birefnet-portrait`, jadi foto tidak
+dikirim ke layanan online mana pun.
 
 ## Struktur folder
 

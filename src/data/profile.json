@@ -29,7 +29,14 @@
             "large": "/images/foto-profil-880.webp",
             "width": 880,
             "height": 1056,
-            "alt": "Foto Alwahibi Wafi, berkacamata dan berkemeja hitam."
+            "alt": "Foto Alwahibi Wafi, berkacamata dan berkemeja hitam.",
+            "cutout": {
+                "small": "/images/foto-potong-520.webp",
+                "large": "/images/foto-potong-1000.webp",
+                "width": 1000,
+                "height": 1200,
+                "alt": "Foto Alwahibi Wafi tanpa latar, berkacamata dan berkemeja hitam."
+            }
         }
     },
     "seo": {
@@ -321,8 +328,7 @@
                     "w": 1440,
                     "h": 900
                 }
-            ],
-            "flow": []
+            ]
         },
         {
             "id": "routinely",
@@ -411,83 +417,6 @@
                     "alt": "Pembayaran paket Pro Routinely lewat QRIS Midtrans (mode uji).",
                     "w": 530,
                     "h": 970
-                }
-            ],
-            "flow": []
-        },
-        {
-            "id": "bot-wa",
-            "title": "Bot WhatsApp terintegrasi AI",
-            "description": "Bot yang membalas chat WhatsApp secara otomatis",
-            "period": "Des 2026",
-            "context": null,
-            "problem": "Membalas chat WhatsApp satu per satu memakan waktu, misalnya untuk layanan pelanggan toko.",
-            "solution": "Server menerima pesan WhatsApp lewat webhook Bird, bertanya ke Claude, lalu mengirim balasannya.",
-            "solutionPoints": [],
-            "result": "Bot membalas otomatis dan mengingat percakapan per nomor. Pesan palsu ditolak (verifikasi tanda tangan webhook), kiriman dobel diabaikan, dan jawaban panjang dipecah sesuai batas WhatsApp.",
-            "tech": [
-                "Node.js",
-                "Claude API",
-                "Bird API (webhook)"
-            ],
-            "links": {
-                "demo": null,
-                "github": null
-            },
-            "live": false,
-            "layers": [
-                {
-                    "name": "Desain UI",
-                    "text": "Diagram alur pesan",
-                    "detail": null
-                },
-                {
-                    "name": "Database",
-                    "text": "Tidak ada",
-                    "detail": "Riwayat chat per nomor disimpan di RAM"
-                },
-                {
-                    "name": "Backend/API",
-                    "text": "Node.js, webhook Bird (cek tanda tangan), Claude API",
-                    "detail": null
-                },
-                {
-                    "name": "Frontend",
-                    "text": "Tidak ada",
-                    "detail": "Lewat chat WhatsApp"
-                },
-                {
-                    "name": "Deploy",
-                    "text": "Belum online",
-                    "detail": "Komputer + tunnel (cloudflared/ngrok)"
-                }
-            ],
-            "images": [],
-            "flow": [
-                {
-                    "icon": "chat",
-                    "title": "Pesan WhatsApp masuk",
-                    "text": "Pelanggan mengirim chat seperti biasa."
-                },
-                {
-                    "icon": "shield",
-                    "title": "Webhook Bird",
-                    "text": "Tanda tangan dicek, pesan palsu ditolak, kiriman dobel diabaikan."
-                },
-                {
-                    "icon": "server",
-                    "title": "Server Node.js",
-                    "text": "Mengingat percakapan per nomor."
-                },
-                {
-                    "icon": "sparkles",
-                    "title": "Claude API",
-                    "text": "Menyusun jawaban dari riwayat percakapan."
-                },
-                {
-                    "icon": "send",
-                    "title": "Balasan terkirim",
-                    "text": "Jawaban panjang dipecah sesuai batas WhatsApp."
                 }
             ]
         }
