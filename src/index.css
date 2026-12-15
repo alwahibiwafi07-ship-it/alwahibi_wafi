@@ -312,25 +312,69 @@
     filter: drop-shadow(0 0 28px rgb(var(--glow) / 0.28));
 }
 
-/* ---------- nama raksasa di kaki halaman ---------- */
+/* ---------- latar belakang halaman ---------- */
 
-.nama-raksasa {
-    font-family: var(--font-display);
-    text-transform: uppercase;
-    white-space: nowrap;
-    text-align: center;
-    /* selebar layar: 13 huruf Anton kira-kira 6,6 kali ukuran hurufnya */
-    font-size: 14.6vw;
-    /* jangan di bawah 0.92: warna huruf hanya mengisi kotak teks,
-       jadi ujung atas huruf akan hilang kalau kotaknya lebih pendek */
-    line-height: 0.92;
-    /* rapatkan ruang kosong di bawah huruf ke tepi bawah layar */
-    margin-bottom: -0.12em;
-    color: #173fae;
-    background: linear-gradient(to bottom, rgb(var(--glow) / 0.75), rgb(var(--glow) / 0.08) 85%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
+/* menempel di layar (tidak ikut discroll), di belakang semua isi */
+.latar {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+    pointer-events: none;
+    background:
+        radial-gradient(120% 70% at 50% -10%, #0d1f42 0%, transparent 60%),
+        linear-gradient(180deg, #08142a 0%, var(--bg) 55%, #050b18 100%);
+}
+/* kisi garis tipis yang memudar ke tepi */
+.latar-kisi {
+    position: absolute;
+    inset: 0;
+    background-image:
+        linear-gradient(rgb(120 150 210 / 0.07) 1px, transparent 1px),
+        linear-gradient(90deg, rgb(120 150 210 / 0.07) 1px, transparent 1px);
+    background-size: 64px 64px;
+    background-position: center top;
+    mask-image: radial-gradient(ellipse 80% 70% at 50% 35%, #000 10%, transparent 75%);
+}
+/* cahaya lembut berwarna biru, biru muda, dan nila */
+.latar-cahaya {
+    position: absolute;
+    width: 60vmax;
+    height: 60vmax;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgb(37 99 235 / 0.26), transparent 62%);
+}
+.latar-cahaya-1 {
+    top: -24vmax;
+    left: -18vmax;
+}
+.latar-cahaya-2 {
+    right: -22vmax;
+    bottom: -28vmax;
+    background: radial-gradient(circle, rgb(14 165 233 / 0.15), transparent 62%);
+}
+.latar-cahaya-3 {
+    top: 30%;
+    left: 45%;
+    width: 42vmax;
+    height: 42vmax;
+    background: radial-gradient(circle, rgb(99 102 241 / 0.13), transparent 62%);
+}
+/* butiran halus, supaya gradasi tidak terlihat belang */
+.latar-butir {
+    position: absolute;
+    inset: 0;
+    opacity: 0.05;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* kartu proyek: sedikit tembus pandang supaya latar ikut terasa */
+.kartu-kaca {
+    border: 1px solid rgb(148 163 184 / 0.14);
+    background: linear-gradient(180deg, rgb(16 32 57 / 0.86), rgb(9 19 36 / 0.9));
+    box-shadow:
+        inset 0 1px 0 rgb(255 255 255 / 0.05),
+        0 30px 60px -30px rgb(0 0 0 / 0.7);
 }
 
 /* ---------- pita teks miring yang berjalan ---------- */
@@ -365,14 +409,13 @@
         --strip-h: clamp(6.5rem, 18svh, 12rem);
     }
 }
-/* layar cukup tinggi: kartu paling tinggi satu layar dan menempel di atas,
-   kartu berikutnya naik menumpuk di atasnya saat discroll.
-   kalau isinya lebih panjang, kotak penjelasan (tab) yang digeser, bukan halamannya */
+/* layar cukup tinggi: kartu paling tinggi satu layar (dikurangi tinggi menu atas),
+   jadi satu proyek selalu terlihat utuh. kalau isinya lebih panjang,
+   kotak penjelasan (tab) yang digeser, bukan halamannya */
 @media (min-height: 34rem) {
     .proj-kartu {
-        position: sticky;
-        top: 4.75rem;
         max-height: min(calc(100svh - 5.75rem), 54rem);
+        scroll-margin-top: 4.75rem;
     }
 }
 
@@ -444,6 +487,17 @@
 
     .pita-jalan {
         animation: pita 38s linear infinite;
+    }
+
+    /* cahaya latar melayang sangat pelan, supaya halaman terasa hidup */
+    .latar-cahaya-1 {
+        animation: melayang-1 26s ease-in-out infinite alternate;
+    }
+    .latar-cahaya-2 {
+        animation: melayang-2 32s ease-in-out infinite alternate;
+    }
+    .latar-cahaya-3 {
+        animation: melayang-3 38s ease-in-out infinite alternate;
     }
 
     .panel-masuk {
@@ -574,6 +628,22 @@
     }
 }
 
+@keyframes melayang-1 {
+    to {
+        transform: translate(20vmax, 14vmax) scale(1.15);
+    }
+}
+@keyframes melayang-2 {
+    to {
+        transform: translate(-18vmax, -16vmax) scale(0.9);
+    }
+}
+@keyframes melayang-3 {
+    to {
+        transform: translate(-24vmax, 12vmax) scale(1.2);
+    }
+}
+
 @keyframes paksa-tampil {
     to {
         opacity: 1;
@@ -631,6 +701,7 @@ dialog::backdrop {
     }
     .intro,
     .pita,
+    .latar,
     [role='tablist'] {
         display: none !important;
     }

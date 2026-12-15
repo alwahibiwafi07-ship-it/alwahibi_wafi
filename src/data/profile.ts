@@ -51,7 +51,6 @@ export type Profile = {
         location: string
         origin: string
         openTo: string
-        openToShort: string
         languages: { name: string; level: string }[]
         photo: {
             small: string

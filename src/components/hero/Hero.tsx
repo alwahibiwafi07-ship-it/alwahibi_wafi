@@ -107,14 +107,7 @@ export function Hero() {
                 </div>
 
                 <div className="rise mt-14 xl:mt-0 xl:w-[20rem]" style={delay(700)}>
-                    <p className="inline-flex items-center gap-2 rounded-full border border-line-strong bg-bg/70 px-3 py-1 text-[11px] font-medium whitespace-nowrap text-muted backdrop-blur-md sm:text-xs xl:text-[11px]">
-                        <span className="relative flex size-2" aria-hidden="true">
-                            <span className="absolute inline-flex size-full animate-ping rounded-full bg-emerald-400 opacity-60 motion-reduce:hidden" />
-                            <span className="relative inline-flex size-2 rounded-full bg-emerald-400" />
-                        </span>
-                        {identity.openToShort}
-                    </p>
-                    <dl className="mt-6 grid gap-x-6 gap-y-5 border-t border-line-strong pt-5 sm:grid-cols-3 xl:mt-5 xl:grid-cols-1 xl:gap-y-0 xl:border-t-0 xl:pt-0">
+                    <dl className="grid gap-x-6 gap-y-5 border-t border-line-strong pt-5 sm:grid-cols-3 xl:grid-cols-1 xl:gap-y-0 xl:border-t-0 xl:pt-0">
                         {ringkas.map((h) => (
                             <div key={h.label} className="xl:border-b xl:border-line xl:py-3 xl:first:pt-0">
                                 <dt className={kecil}>{h.label}</dt>

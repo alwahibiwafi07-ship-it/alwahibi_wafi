@@ -53,7 +53,8 @@ Ubah di sana, komponen akan ikut berubah.
 | Gambar | taruh file asli di `assets/`, lalu `npm run gambar` |
 | Screenshot proyek | file `.jpg` di `assets/proyek/`, lalu daftarkan di `images` proyeknya di profile.json (isi `w` & `h` sesuai ukuran file `-lg.webp`) |
 | Gambar pratinjau link | `scripts/og.html` (cara membuat ulang ada di dalam file) |
-| Logo | `src/components/Logo.tsx` dan `public/favicon.svg` (bentuknya harus sama) |
+| Logo | monogram AW dari `assets/logo-asli.jpeg`, dibuat ulang sebagai vektor di `src/components/Logo.tsx`. Ikon tab memakai versi garis lebih tebal di `public/favicon.svg`; `favicon.ico` & `apple-touch-icon.png` adalah hasil render file itu |
+| Latar belakang halaman (kisi + cahaya biru) | `src/components/Latar.tsx`, tampilannya di `src/index.css` (cari "latar") |
 | Logo teknologi di Keahlian | `src/data/logoMerek.ts` (dari simple-icons, lisensi CC0) |
 
 `npm run gambar` memakai **ffmpeg** untuk mengubah gambar di `assets/` menjadi WebP kecil
@@ -76,7 +77,7 @@ Semua animasi ada di `src/index.css` dan hanya jalan kalau pengunjung tidak meng
 | Pita biru miring berjalan | `Marquee.tsx` |
 | Elemen muncul saat discroll | beri atribut `data-reveal="up / left / fade / wipe / mask"`, `useScrollReveal` yang menandainya saat terlihat. Urutan muncul diatur `urut(i)` dari `ui.ts` |
 | Kata di kutipan "Tentang" menyala satu per satu | kelas `kutipan` + `kata` |
-| Kartu proyek menumpuk saat discroll | kelas `proj-kartu` (menempel di atas layar) |
+| Cahaya latar melayang pelan | kelas `latar-cahaya-1/2/3` |
 
 Catatan: elemen yang diberi `data-reveal` tidak boleh dipotong/diciutkan sendiri
 (misalnya `clip-path` atau `scaleX(0)`), karena browser jadi menganggapnya tidak terlihat

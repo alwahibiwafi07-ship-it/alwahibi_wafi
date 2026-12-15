@@ -101,8 +101,8 @@ export function Contact() {
                                         <Icon name={ikonKontak[c.id]} className="size-4.5" />
                                     </span>
                                     <span className="flex min-w-0 flex-col sm:flex-row sm:items-baseline sm:gap-6">
-                                        <span className={`${kecil} sm:w-28`}>{c.label}</span>
-                                        <span className="text-lg font-semibold wrap-anywhere transition-colors duration-300 group-hover:text-accent-ink sm:text-xl">
+                                        <span className={`${kecil} shrink-0 sm:w-28`}>{c.label}</span>
+                                        <span className="text-base font-semibold wrap-anywhere transition-colors duration-300 group-hover:text-accent-ink sm:text-lg lg:text-xl">
                                             {c.text}
                                         </span>
                                     </span>

@@ -62,9 +62,8 @@ function Links({ p }: { p: Project }) {
     )
 }
 
-//satu proyek = satu kartu setinggi layar: judul, galeri, penjelasan (tab), dan tech stack
-//semuanya terlihat tanpa perlu scroll. di layar yang cukup tinggi kartunya menempel
-//di atas, lalu kartu proyek berikutnya naik menumpuk di atasnya (lihat .proj-kartu di index.css)
+//satu proyek = satu kartu yang paling tinggi satu layar: judul, galeri, penjelasan (tab),
+//dan tech stack semuanya terlihat tanpa perlu scroll (lihat .proj-kartu di index.css)
 export function ProjectCard({ project: p, index }: Props) {
     const nomor = dua(index + 1)
 
@@ -72,18 +71,19 @@ export function ProjectCard({ project: p, index }: Props) {
         <article
             aria-labelledby={`${p.id}-judul`}
             data-reveal="up"
-            className="proj-kartu flex flex-col overflow-hidden rounded-2xl border border-line bg-surface p-(--kartu-pad) shadow-[0_-24px_60px_-28px_rgb(0_0_0/0.85)]"
+            className="proj-kartu kartu-kaca flex flex-col overflow-hidden rounded-2xl p-(--kartu-pad)"
         >
             <div className="flex min-h-0 flex-1 flex-col gap-3 sm:gap-4">
                 <header className="flex shrink-0 items-start gap-3 sm:gap-5">
-                    <div data-reveal="mask" className="shrink-0">
-                        <p
-                            aria-hidden="true"
-                            className="font-display text-[3.25rem] leading-[0.82] text-accent-strong sm:text-7xl sm:pendek:text-6xl"
-                        >
-                            {nomor}
-                        </p>
-                    </div>
+                    {/* tanpa "tirai" (overflow hidden) supaya ujung angka tidak terpotong */}
+                    <p
+                        aria-hidden="true"
+                        data-reveal="fade"
+                        style={urut(1)}
+                        className="font-display shrink-0 text-[3.25rem] leading-[0.9] text-accent-strong sm:text-7xl sm:pendek:text-6xl"
+                    >
+                        {nomor}
+                    </p>
                     <div className="min-w-0 flex-1">
                         <p className="flex flex-wrap items-center gap-x-2.5 gap-y-1 font-mono text-[11px] tracking-[0.14em] text-faint uppercase">
                             <span>{p.period}</span>

@@ -12,16 +12,11 @@
         ],
         "location": "Depok, Jawa Barat",
         "origin": "Solok, Sumatera Barat",
-        "openTo": "Terbuka untuk posisi Junior Fullstack Developer, kerja penuh waktu (onsite/remote) maupun freelance.",
-        "openToShort": "Terbuka untuk posisi Junior Fullstack Developer",
+        "openTo": "Siap bekerja penuh waktu (onsite maupun remote) atau sebagai freelancer.",
         "languages": [
             {
                 "name": "Indonesia",
                 "level": "aktif"
-            },
-            {
-                "name": "Inggris",
-                "level": "dasar"
             }
         ],
         "photo": {
@@ -483,6 +478,6 @@
     ],
     "origin": {
         "title": "Dari Solok ke Depok",
-        "text": "Saya berasal dari Solok dan bersekolah di sana sampai SMA. Setelah lulus, saya merantau ke Depok untuk belajar menjadi developer."
+        "text": "Menamatkan SMA di Solok, Sumatera Barat, saya merantau ke Depok untuk menekuni pengembangan perangkat lunak secara serius."
     }
 }

@@ -2,16 +2,9 @@ import { useEffect, useState } from 'react'
 import { profile } from '../data/profile'
 import { useActiveSection } from '../hooks/useActiveSection'
 import { Icon } from './Icon'
-import { Logo } from './Logo'
+import { Merek } from './Logo'
+import { menu as links } from './menu'
 import { btn } from './ui'
-
-const links = [
-    { id: 'proyek', label: 'Proyek' },
-    { id: 'keahlian', label: 'Keahlian' },
-    { id: 'pengalaman', label: 'Pengalaman' },
-    { id: 'tentang', label: 'Tentang' },
-    { id: 'kontak', label: 'Kontak' },
-]
 
 export function Header() {
     const [scrolled, setScrolled] = useState(false)
@@ -42,9 +35,8 @@ export function Header() {
     return (
         <header className={`fixed inset-x-0 top-0 z-50 border-b transition-colors duration-300 print:hidden ${latar}`}>
             <div className="wrap flex h-16 items-center justify-between gap-4">
-                <a href="#beranda" className="flex items-center gap-3">
-                    <Logo />
-                    <span className="font-display text-xl tracking-[0.04em]">{profile.identity.name}</span>
+                <a href="#beranda" aria-label={`${profile.identity.name}, kembali ke atas`}>
+                    <Merek />
                 </a>
 
                 <nav aria-label="Navigasi utama" className="hidden md:block">

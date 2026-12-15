@@ -1,22 +1,46 @@
-import { useId } from 'react'
+import { profile } from '../data/profile'
 
-//setengah atap rumah gadang: satu gonjong (tanduk atap) melengkung tajam ke atas,
-//di bawahnya badan rumah yang melebar ke atas. bentuknya sama dengan public/favicon.svg
-export function Logo({ className = 'size-9' }: { className?: string }) {
-    //id gradasi harus unik kalau logo dipakai lebih dari sekali di halaman
-    const id = useId()
+//monogram AW dari logo milik pengguna (garis tipis, semua miringnya sama).
+//dibuat ulang sebagai vektor supaya tajam di semua ukuran.
+//versi tebal untuk ikon tab ada di public/favicon.svg
+const JALUR =
+    'M322 33L543 475L759.5 42L824.5 42L543 605L322 163L101 605L36 605Z' +
+    'M555 42L771.5 475L988 42L1053 42L771.5 605L490 42Z' +
+    'M146.1 384.8L378 384.8L398.1 442L117.5 442Z'
+
+//hanya monogramnya, warnanya ikut warna teks (currentColor)
+export function Logo({ className = 'h-6 w-auto' }: { className?: string }) {
+    return (
+        <svg viewBox="36 33 1017 572" width="1017" height="572" aria-hidden="true" fill="currentColor" className={className}>
+            <path d={JALUR} />
+        </svg>
+    )
+}
+
+//monogram + nama + peran, seperti logo aslinya.
+//"samping" untuk menu atas, "tumpuk" (monogram di atas nama) untuk kaki halaman
+export function Merek({ susunan = 'samping' }: { susunan?: 'samping' | 'tumpuk' }) {
+    const { name, role } = profile.identity
+
+    if (susunan === 'tumpuk') {
+        return (
+            <span className="inline-flex flex-col items-start">
+                <Logo className="h-11 w-auto text-fg" />
+                <span className="mt-4 text-lg leading-none font-semibold tracking-[0.12em] text-fg uppercase">{name}</span>
+                <span className="mt-2 text-[11px] leading-none tracking-[0.3em] text-muted uppercase">{role}</span>
+            </span>
+        )
+    }
 
     return (
-        <svg viewBox="0 0 64 64" aria-hidden="true" className={className}>
-            <defs>
-                <linearGradient id={id} x1="0" y1="1" x2="1" y2="0">
-                    <stop offset="0" stopColor="#1d4ed8" />
-                    <stop offset="1" stopColor="#60a5fa" />
-                </linearGradient>
-            </defs>
-            <rect x="0.5" y="0.5" width="63" height="63" rx="14" fill="#0b1628" stroke="#22324d" />
-            <path d="M9 29C31 29 47 22 56 5C51 26 34 39 9 39Z" fill={`url(#${id})`} />
-            <path d="M12 43H44L41 57H12Z" fill="#e2e8f0" />
-        </svg>
+        <span className="inline-flex items-center gap-3">
+            <Logo className="h-[22px] w-auto text-fg" />
+            <span className="flex flex-col">
+                <span className="text-[15px] leading-none font-semibold tracking-[0.12em] text-fg uppercase">{name}</span>
+                <span className="mt-1.5 text-[9px] leading-none font-medium tracking-[0.3em] text-muted uppercase">
+                    {role}
+                </span>
+            </span>
+        </span>
     )
 }

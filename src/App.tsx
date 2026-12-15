@@ -5,6 +5,7 @@ import { Header } from './components/Header'
 import { Hero } from './components/hero/Hero'
 import { Intro } from './components/Intro'
 import { Journey } from './components/Journey'
+import { Latar } from './components/Latar'
 import { Marquee } from './components/Marquee'
 import { Projects } from './components/projects/Projects'
 import { Skills } from './components/Skills'
@@ -16,6 +17,7 @@ export default function App() {
 
     return (
         <>
+            <Latar />
             <Intro />
             <a href="#konten" className="skip-link">
                 Langsung ke konten

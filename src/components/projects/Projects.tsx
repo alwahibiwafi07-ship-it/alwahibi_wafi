@@ -12,8 +12,7 @@ export function Projects() {
             aksen="unggulan"
             deskripsi="Masalah yang ingin diselesaikan, cara saya menyelesaikannya, dan teknologi yang dipakai di tiap lapisan."
         >
-            {/* kartu menempel bergantian: proyek berikutnya naik menumpuk di atas proyek sebelumnya */}
-            <div className="flex flex-col gap-8">
+            <div className="flex flex-col gap-10 sm:gap-14">
                 {profile.projects.map((p, i) => (
                     <ProjectCard key={p.id} project={p} index={i} />
                 ))}
