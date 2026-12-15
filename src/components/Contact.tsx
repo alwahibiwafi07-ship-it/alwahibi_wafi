@@ -58,19 +58,20 @@ export function Contact() {
                     {/* dua baris judul naik bergantian dari balik tirai */}
                     <h2 id="kontak-judul" className="font-display mt-5 text-6xl leading-[0.92] sm:text-8xl">
                         <span data-reveal="mask" className="block">
-                            {/* spasi di akhir supaya pembaca layar tetap membaca "Mari bekerja sama" */}
+                            {/* spasi di akhir supaya pembaca layar tetap membaca "Mari terhubung" */}
                             <span className="block" style={urut(1)}>
                                 Mari{' '}
                             </span>
                         </span>
                         <span data-reveal="mask" className="block">
                             <span className="block text-accent" style={urut(2)}>
-                                bekerja sama.
+                                terhubung.
                             </span>
                         </span>
                     </h2>
                     <p data-reveal="up" style={urut(3)} className="mx-auto mt-7 max-w-xl text-lg leading-8 text-muted">
-                        {identity.openTo} Cara tercepat menghubungi saya adalah lewat email.
+                        Ada pertanyaan atau sekadar ingin menyapa? Kirim email atau hubungi saya lewat media sosial
+                        di bawah ini.
                     </p>
                     <div
                         data-reveal="up"

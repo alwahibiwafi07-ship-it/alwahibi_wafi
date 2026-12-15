@@ -29,8 +29,6 @@ export function Hero() {
     const { identity, contacts, highlights } = profile
     const email = contacts.find((c) => c.id === 'email')!
     const sosial = contacts.filter((c) => c.id !== 'email')
-    //domisili sudah ada di bagian Tentang & Kontak, di pembuka cukup tiga
-    const ringkas = highlights.filter((h) => h.label !== 'Domisili')
     const [depan, ...belakang] = identity.name.split(' ')
 
     return (
@@ -108,7 +106,7 @@ export function Hero() {
 
                 <div className="rise mt-14 xl:mt-0 xl:w-[20rem]" style={delay(700)}>
                     <dl className="grid gap-x-6 gap-y-5 border-t border-line-strong pt-5 sm:grid-cols-3 xl:grid-cols-1 xl:gap-y-0 xl:border-t-0 xl:pt-0">
-                        {ringkas.map((h) => (
+                        {highlights.map((h) => (
                             <div key={h.label} className="xl:border-b xl:border-line xl:py-3 xl:first:pt-0">
                                 <dt className={kecil}>{h.label}</dt>
                                 <dd className="mt-1.5 text-sm leading-6 font-medium text-fg/90">{h.value}</dd>

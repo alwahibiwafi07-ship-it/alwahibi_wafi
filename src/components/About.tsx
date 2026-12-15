@@ -23,13 +23,13 @@ function KataMenyala({ teks }: { teks: string }) {
 export function About() {
     const { about, identity, origin, highlights } = profile
     const bahasa = identity.languages.map((l) => `${l.name} (${l.level})`).join(', ')
-    const siap = highlights.find((h) => h.label === 'Siap bekerja')
+    const pendidikan = highlights.find((h) => h.label === 'Pendidikan')
 
     const facts = [
         { label: 'Domisili', value: identity.location },
         { label: 'Asal', value: identity.origin },
         { label: 'Bahasa', value: bahasa },
-        ...(siap ? [{ label: siap.label, value: siap.value }] : []),
+        ...(pendidikan ? [{ label: pendidikan.label, value: pendidikan.value }] : []),
     ]
 
     return (

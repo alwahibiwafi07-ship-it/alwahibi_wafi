@@ -12,7 +12,6 @@
         ],
         "location": "Depok, Jawa Barat",
         "origin": "Solok, Sumatera Barat",
-        "openTo": "Siap bekerja penuh waktu (onsite maupun remote) atau sebagai freelancer.",
         "languages": [
             {
                 "name": "Indonesia",
@@ -82,10 +81,6 @@
         {
             "label": "Domisili",
             "value": "Depok, Jawa Barat"
-        },
-        {
-            "label": "Siap bekerja",
-            "value": "Onsite, remote, atau freelance"
         }
     ],
     "about": [

@@ -50,7 +50,6 @@ export type Profile = {
         coreStack: string[]
         location: string
         origin: string
-        openTo: string
         languages: { name: string; level: string }[]
         photo: {
             small: string
